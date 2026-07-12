@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed": "tsx scripts/seed.ts",
+    "momo:provision": "tsx scripts/provisionMomo.ts",
+    "admin:create": "tsx scripts/createAdmin.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",

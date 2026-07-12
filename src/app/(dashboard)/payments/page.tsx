@@ -1,1 +1,2 @@
-export default function PlaceholderPage() { return null; }
+import {ManagementPage} from "@/components/dashboard/ManagementPage";import {paymentRows} from "@/services/management.service";export default async function Page(){return <ManagementPage eyebrow="RECONCILIATION" title="Payments" description="MTN MoMo requests, provider references and settled booking revenue." columns={["Payment","Booking","Amount","Method","Status"]} rows={await paymentRows()}/>}
+export const dynamic="force-dynamic";

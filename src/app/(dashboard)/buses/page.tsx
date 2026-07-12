@@ -1,1 +1,2 @@
-export default function PlaceholderPage() { return null; }
+import {ManagementPage} from "@/components/dashboard/ManagementPage";import {busRows} from "@/services/management.service";export default async function Page(){return <ManagementPage eyebrow="60-SEAT FLEET" title="Coaches" description="Fleet identity, class, capacity, maintenance readiness and operating status." action={{label:"Register coach",href:"/buses/new"}} columns={["Coach","Vehicle","Class","Capacity","Status"]} rows={await busRows()}/>}
+export const dynamic="force-dynamic";

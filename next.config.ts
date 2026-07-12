@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   reactCompiler: true,
+  experimental: {
+    // Keep Mongoose-heavy route analysis within predictable memory limits on CI/Windows.
+    cpus: 4,
+  },
 };
 
 export default nextConfig;

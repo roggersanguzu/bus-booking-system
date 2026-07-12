@@ -1,0 +1,1 @@
+export const dynamic="force-dynamic";import {getAnalytics} from "@/services/analytics.service";import {ReportView} from "@/components/dashboard/ReportView";export default async function Page({searchParams}:{searchParams:Promise<{days?:string}>}){const {days}=await searchParams;return <ReportView mode="routes" data={await getAnalytics(Number(days)||30)}/>}

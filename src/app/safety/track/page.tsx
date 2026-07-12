@@ -1,0 +1,3 @@
+import { SiteShell } from "@/components/layouts/SiteShell";
+import { CaseTracker } from "@/components/safety/CaseTracker";
+export default async function Page({searchParams}:{searchParams:Promise<{case?:string}>}){const query=await searchParams;return <SiteShell><section className="page-hero safety-page-hero"><div className="container"><span>CASE TRACKING</span><h1>Follow your safety report.</h1><p>Use the private case number issued when you submitted the concern to see its current response stage.</p></div></section><section className="form-section"><div className="container narrow"><CaseTracker initialCase={query.case||""}/></div></section></SiteShell>}

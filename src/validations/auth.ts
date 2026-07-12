@@ -1,0 +1,3 @@
+import {z} from "zod";
+export const loginSchema=z.object({email:z.string().trim().email("Enter a valid email address"),password:z.string().min(8,"Password must contain at least 8 characters")});
+export const registerSchema=z.object({name:z.string().trim().min(2,"Enter your full name").max(100),email:z.string().trim().email("Enter a valid email address"),phone:z.string().trim().regex(/^\+?256\d{9}$/,"Use a Ugandan number such as +256772123456"),password:z.string().min(8).max(128).regex(/[A-Z]/,"Include an uppercase letter").regex(/[a-z]/,"Include a lowercase letter").regex(/\d/,"Include a number")});

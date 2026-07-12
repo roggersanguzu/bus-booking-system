@@ -1,1 +1,2 @@
-export default function PlaceholderPage() { return null; }
+import {ManagementPage} from "@/components/dashboard/ManagementPage";import {bookingRows} from "@/services/management.service";export default async function Page(){return <ManagementPage eyebrow="RESERVATIONS" title="Bookings" description="Passenger manifests categorised by coach, class, departure time, seats and payment state." action={{label:"Create counter booking",href:"/booking"}} columns={["Reference","Passenger","Journey","Coach / service","Seats","Total / payment"]} rows={await bookingRows()}/>}
+export const dynamic="force-dynamic";

@@ -1,0 +1,434 @@
+/* ===== ROUTES LIST — filter bar ===== */
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 12px;
+  margin-top: -64px;
+  position: relative;
+  z-index: 5;
+}
+.filter-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 0 14px;
+  height: 48px;
+  color: var(--muted);
+}
+.filter-search:focus-within {
+  border-color: var(--river);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--river) 15%, transparent);
+}
+.filter-search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14px;
+}
+.filter-clear {
+  border: 0;
+  background: var(--surface-2);
+  color: var(--muted);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.filter-select {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 6px 14px;
+  height: 48px;
+}
+.filter-select > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.filter-select select {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.filter-select select option {
+  background: var(--surface);
+  color: var(--text);
+}
+.results-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28px 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  padding: 50px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+.route-card-stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 15px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.route-card-stats span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.route-card-stats svg {
+  color: var(--gold-deep);
+}
+.route-tag {
+  background: color-mix(in srgb, var(--river) 12%, var(--surface));
+  color: var(--river);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+}
+
+/* ===== ROUTE DETAIL — breadcrumb + hero stat chips ===== */
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: color-mix(in srgb, white 65%, var(--river-light));
+  margin-bottom: 18px;
+}
+.breadcrumbs a {
+  color: color-mix(in srgb, white 85%, var(--river-light));
+  font-weight: 700;
+}
+.route-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.route-hero-stats > div {
+  background: color-mix(in srgb, white 10%, var(--river));
+  border: 1px solid color-mix(in srgb, white 18%, var(--river));
+  border-radius: 13px;
+  padding: 10px 16px;
+  min-width: 118px;
+}
+.route-hero-stats strong {
+  display: block;
+  font-family: var(--font-display), serif;
+  font-size: 19px;
+}
+.route-hero-stats span {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, white 70%, var(--river-light));
+}
+
+/* ===== ROUTE DETAIL — layout ===== */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 48px;
+  align-items: start;
+}
+.detail-main {
+  min-width: 0;
+}
+.detail-block {
+  margin-bottom: 56px;
+}
+.detail-block h2 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+.detail-block > p.block-intro {
+  color: var(--muted);
+  margin-bottom: 24px;
+  max-width: 620px;
+}
+
+.booking-sidebar {
+  position: sticky;
+  top: 100px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 26px;
+}
+.booking-sidebar .price-tag {
+  font-family: var(--font-display), serif;
+  font-size: 30px;
+  margin: 4px 0 2px;
+}
+.booking-sidebar .price-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+.sidebar-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.sidebar-row:first-of-type {
+  border-top: none;
+}
+.sidebar-row span:first-child {
+  color: var(--muted);
+}
+.sidebar-row span:last-child {
+  font-weight: 700;
+}
+.booking-sidebar .button {
+  width: 100%;
+  margin-top: 18px;
+}
+.sidebar-safety {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.sidebar-safety svg {
+  color: var(--alert);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.sidebar-safety p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+.sidebar-safety a {
+  color: var(--alert);
+  font-weight: 700;
+}
+
+/* ===== ROUTE DETAIL — timeline risk variant ===== */
+.timeline-marker.risk {
+  background: var(--alert);
+}
+.risk-note {
+  color: var(--alert);
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font-weight: 600;
+}
+.risk-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ===== ROUTE DETAIL — safety corridor panel ===== */
+.corridor-panel {
+  background: var(--alert-soft);
+  border: 1px solid color-mix(in srgb, var(--alert) 35%, var(--line));
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+}
+.corridor-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.corridor-panel-head svg {
+  color: var(--alert);
+}
+.corridor-panel-head h2 {
+  margin: 0;
+  font-size: 19px;
+  color: var(--alert);
+}
+.corridor-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.corridor-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13.5px;
+  color: var(--text);
+}
+.corridor-list li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--alert);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+.corridor-panel .button {
+  margin-top: 18px;
+}
+
+/* ===== ROUTE DETAIL — schedule table ===== */
+.schedule-table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.schedule-table-head {
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 20px 0;
+}
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--river);
+}
+.live-indicator svg {
+  color: var(--alert);
+  animation: ring-pulse 1.8s ease-in-out infinite;
+}
+@keyframes ring-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.schedule-table th {
+  text-align: left;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 18px 20px 10px;
+}
+.schedule-table td {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+}
+.schedule-table .muted-cell {
+  color: var(--muted);
+}
+.seat-pill {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.seat-pill.available {
+  background: color-mix(in srgb, var(--river) 14%, var(--surface));
+  color: var(--river);
+}
+.seat-pill.low {
+  background: color-mix(in srgb, var(--gold) 22%, var(--surface));
+  color: var(--gold-deep);
+}
+.seat-pill.soldout {
+  background: color-mix(in srgb, var(--alert) 14%, var(--surface));
+  color: var(--alert);
+}
+.schedule-select {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 12.5px;
+}
+.schedule-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.schedule-table tr:hover td {
+  background: var(--surface-2);
+}
+
+/* ===== ROUTE DETAIL — related routes ===== */
+.related-heading {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 980px) {
+  .filter-bar {
+    grid-template-columns: 1fr;
+    margin-top: -40px;
+  }
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .booking-sidebar {
+    position: static;
+  }
+  .schedule-table {
+    font-size: 12.5px;
+  }
+  .schedule-table th,
+  .schedule-table td {
+    padding: 12px 12px;
+  }
+}
+@media (max-width: 640px) {
+  .schedule-table-wrap {
+    overflow-x: auto;
+  }
+  .schedule-table {
+    min-width: 620px;
+  }
+  .route-hero-stats > div {
+    min-width: 100px;
+    padding: 8px 12px;
+  }
+}

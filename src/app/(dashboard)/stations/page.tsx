@@ -1,1 +1,1 @@
-export default function PlaceholderPage() { return null; }
+export const dynamic="force-dynamic";import {ManagementPage} from "@/components/dashboard/ManagementPage";import {stationRows} from "@/services/management.service";export default async function Page(){return <ManagementPage eyebrow="TERMINAL NETWORK" title="Stations" description="Boarding points, locations, operating hours and passenger facilities." columns={["Station","Location","Contact & hours","Facilities","Status"]} rows={await stationRows()}/>}

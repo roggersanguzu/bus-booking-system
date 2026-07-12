@@ -1,1 +1,1 @@
-export default function PlaceholderPage() { return null; }
+export const dynamic="force-dynamic";import {ManagementPage} from "@/components/dashboard/ManagementPage";import {roleRows} from "@/services/management.service";export default async function Page(){return <ManagementPage eyebrow="AUTHORIZATION" title="Roles" description="Permission bundles controlling access to booking, fleet, finance and safety operations." columns={["Role","Purpose","Permissions","Type","Status"]} rows={await roleRows()}/>}

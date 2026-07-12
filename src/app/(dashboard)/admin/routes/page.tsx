@@ -1,1 +1,2 @@
-export default function PlaceholderPage() { return null; }
+import {ManagementPage} from "@/components/dashboard/ManagementPage";import {routeRows} from "@/services/management.service";export default async function Page(){return <ManagementPage eyebrow="NETWORK" title="Routes" description="Terminals, corridor distance, travel time, fares and availability." action={{label:"Create route",href:"/admin/routes/new"}} columns={["Route","Corridor","Duration","Fares","Status"]} rows={await routeRows()}/>}
+export const dynamic="force-dynamic";

@@ -1,24 +1,3 @@
 "use client";
-
-import { useEffect } from "react";
-
-export default function Error({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
-  useEffect(() => {
-    console.error(error);
-  }, [error]);
-
-  return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4">
-      <h2 className="text-2xl font-bold text-red-600">Something went wrong!</h2>
-      <button onClick={() => reset()} className="mt-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
-        Try again
-      </button>
-    </div>
-  );
-}
+import Link from "next/link"; import { AlertTriangle, ArrowLeft, RefreshCw } from "lucide-react"; import { useEffect } from "react";
+export default function Error({error,reset}:{error:Error & {digest?:string};reset:()=>void}){useEffect(()=>console.error(error),[error]);return <div className="app-state error-state"><div className="state-visual"><span/><AlertTriangle/></div><small>JOURNEY INTERRUPTED</small><h1>We reached an unexpected stop.</h1><p>Your booking information is safe. Try loading this page again, or return home and continue from there.</p>{error.digest&&<code>Reference: {error.digest}</code>}<div className="state-actions"><button onClick={reset} className="button primary"><RefreshCw/> Try again</button><Link href="/" className="button secondary"><ArrowLeft/> Return home</Link></div></div>}

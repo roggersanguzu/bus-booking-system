@@ -1,10 +1,2 @@
-export default function Loading() {
-  return (
-    <div className="flex items-center justify-center min-h-screen bg-slate-50">
-      <div className="flex flex-col items-center space-y-4">
-        <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-        <p className="text-slate-600 font-medium">Loading system components...</p>
-      </div>
-    </div>
-  );
-}
+import { Star } from "lucide-react";
+export default function Loading(){return <div className="app-state loading-state" role="status" aria-live="polite"><div className="loader-stage"><span className="loader-orbit"><i/><i/><i/></span><span className="loader-star"><Star fill="currentColor"/></span><div className="loader-road"><i/><i/><i/></div></div><strong>Preparing your journey</strong><p>Finding the safest route and latest departures</p><span className="sr-only">Loading</span></div>}

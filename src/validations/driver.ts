@@ -1,0 +1,3 @@
+import { z } from "zod";
+export const driverSchema = z.object({ employeeId:z.string().trim().min(2).max(20),firstName:z.string().trim().min(2).max(50),lastName:z.string().trim().min(2).max(50),phone:z.string().regex(/^\+?256\d{9}$/),email:z.string().email().optional(),licenseNumber:z.string().trim().min(4).max(30),licenseClass:z.string().trim().min(1).max(10),licenseExpiresAt:z.coerce.date(),status:z.enum(["active","suspended","leave","inactive"]).default("active"),safetyScore:z.number().min(0).max(100).default(100),emergencyContact:z.object({name:z.string().min(2),phone:z.string().regex(/^\+?256\d{9}$/)}).optional() });
+export const updateDriverSchema=driverSchema.partial();
