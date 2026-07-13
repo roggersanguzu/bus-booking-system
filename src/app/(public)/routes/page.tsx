@@ -8,7 +8,7 @@ import "./routes.css";
 export const metadata: Metadata = {
   title: "Routes",
   description:
-    "Every Nile Star Coaches route between Kampala and the West Nile region — schedules, fares and live safety monitoring.",
+    "Explore Nile Star Coaches routes between Kampala and West Nile, including schedules, fares and live safety monitoring.",
 };
 
 export default function RoutesPage() {
@@ -23,7 +23,7 @@ export default function RoutesPage() {
           <h1>Every route we run, one page.</h1>
           <p>
             Compare schedules, fares and safety coverage across the whole Nile
-            Star network before you book — from the flagship Arua trunk route
+            Star network before you book, from the flagship Arua trunk route
             to the border-adjacent branches.
           </p>
         </div>
@@ -31,9 +31,6 @@ export default function RoutesPage() {
 
       <section>
         <div className="container">
-          {/* .filter-bar carries a negative top margin in routes.css so it
-              overlaps the hero, matching the trip-search treatment on the
-              home page. */}
           <RouteExplorer routes={routes} />
         </div>
       </section>

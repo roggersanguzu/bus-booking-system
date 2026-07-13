@@ -8,4 +8,5 @@ export type PublicPayment = {
   method: PaymentMethod;
   amount: number;
   phone: string;
+  mode?: "sandbox" | "production";
 };

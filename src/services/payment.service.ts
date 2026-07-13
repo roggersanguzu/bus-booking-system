@@ -1,5 +1,3 @@
-/* Mongoose documents are dynamic at the provider persistence boundary. */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { randomBytes } from "crypto";
 import { connectDatabase } from "@/lib/mongodb";
 import { Booking } from "@/models/Booking";
@@ -9,13 +7,16 @@ import { SeatHold } from "@/models/SeatHold";
 import { getMomoPaymentStatus, requestMomoPayment } from "@/services/momo.service";
 import type { PublicPayment } from "@/types/payment";
 import { canUseDevelopmentStore, completeDevPayment, createDevPayment, findDevBooking, warnDevelopmentStore } from "@/lib/dev-store";
+import {getEnv} from "@/config/env";
 
 function ref(prefix: string) {
   return `${prefix}-${Date.now().toString(36).toUpperCase()}-${randomBytes(3).toString("hex").toUpperCase()}`;
 }
 
-function serialize(payment: Record<string, any>): PublicPayment {
-  return { id: String(payment._id), reference: payment.reference, providerReference: payment.providerReference, status: payment.status, method: payment.method, amount: payment.amount, phone: payment.phone };
+type StoredPayment=Omit<PublicPayment,"id">&{_id:unknown};
+type PopulatedBooking={_id:unknown;reference:string;status:string;paymentStatus:string;ticketId?:unknown;trip:{travelDate:string;departureTime:string};save:()=>Promise<unknown>};
+function serialize(payment: StoredPayment): PublicPayment {
+  return { id: String(payment._id), reference: payment.reference, providerReference: payment.providerReference, status: payment.status, method: payment.method, amount: payment.amount, phone: payment.phone,mode:getEnv().MOMO_ENVIRONMENT };
 }
 
 export async function initiatePayment(bookingReference: string, phone: string): Promise<PublicPayment> {
@@ -27,13 +28,13 @@ export async function initiatePayment(bookingReference: string, phone: string): 
     if (!booking) throw new Error("BOOKING_NOT_FOUND");
     if (booking.status === "confirmed") throw new Error("BOOKING_ALREADY_PAID");
     if (new Date(booking.expiresAt).getTime() <= Date.now()) throw new Error("BOOKING_EXPIRED");
-    return createDevPayment(booking, phone);
+    return {...createDevPayment(booking, phone),mode:getEnv().MOMO_ENVIRONMENT};
   }
   const booking = await Booking.findOne({ reference: bookingReference.toUpperCase() });
   if (!booking) throw new Error("BOOKING_NOT_FOUND");
   if (booking.status === "confirmed") {
     const previous = await Payment.findOne({ booking: booking._id, status: "successful" }).lean();
-    if (previous) return serialize(previous as Record<string, any>);
+    if (previous) return serialize(previous as unknown as StoredPayment);
   }
   if (booking.expiresAt.getTime() <= Date.now()) {
     booking.status = "expired";
@@ -56,7 +57,7 @@ export async function initiatePayment(bookingReference: string, phone: string): 
   });
   booking.paymentStatus = "pending";
   await booking.save();
-  return serialize(payment.toObject());
+  return serialize(payment.toObject() as unknown as StoredPayment);
 }
 
 export async function verifyPayment(paymentReference: string): Promise<{ payment: PublicPayment; bookingReference: string; ticketId?: string }> {
@@ -64,7 +65,7 @@ export async function verifyPayment(paymentReference: string): Promise<{ payment
   catch (error) { if (!canUseDevelopmentStore()) throw error; warnDevelopmentStore(error); return completeDevPayment(paymentReference); }
   const payment = await Payment.findOne({ reference: paymentReference }).populate("booking");
   if (!payment) throw new Error("PAYMENT_NOT_FOUND");
-  const booking: any = payment.booking;
+  const booking=payment.booking as unknown as PopulatedBooking;
   if (payment.status !== "successful") {
     const provider = await getMomoPaymentStatus(payment.providerReference);
     payment.providerStatus = provider.status;
@@ -89,5 +90,5 @@ export async function verifyPayment(paymentReference: string): Promise<{ payment
     }
     await Promise.all([payment.save(), booking.save()]);
   }
-  return { payment: serialize(payment.toObject()), bookingReference: booking.reference, ticketId: booking.ticketId ? String(booking.ticketId) : undefined };
+  return { payment: serialize(payment.toObject() as unknown as StoredPayment), bookingReference: booking.reference, ticketId: booking.ticketId ? String(booking.ticketId) : undefined };
 }

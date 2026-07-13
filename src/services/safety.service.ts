@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { connectDatabase } from "@/lib/mongodb";
 import SafetyReport from "@/models/SafetyReport";
 
@@ -11,8 +10,8 @@ export async function getSafetyOverview():Promise<SafetyOverview>{
     SafetyReport.aggregate([{$group:{_id:"$status",count:{$sum:1}}}]),
     SafetyReport.aggregate([{$group:{_id:"$severity",count:{$sum:1}}}]),
   ]);
-  const byStatus=Object.fromEntries(statusRows.map((item:any)=>[item._id,item.count]));
-  const bySeverity=Object.fromEntries(severityRows.map((item:any)=>[item._id,item.count]));
+  const byStatus=Object.fromEntries(statusRows.map((item)=>[item._id,item.count]));
+  const bySeverity=Object.fromEntries(severityRows.map((item)=>[item._id,item.count]));
   const reports=JSON.parse(JSON.stringify(rows)) as SafetyCase[];
   return {reports,counts:{total:reports.length,open:reports.filter(r=>!["resolved","dismissed"].includes(r.status)).length,critical:bySeverity.critical||0,resolved:byStatus.resolved||0,byStatus,bySeverity}};
 }

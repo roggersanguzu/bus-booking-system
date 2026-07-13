@@ -148,7 +148,7 @@ export default async function RouteDetailPage({
               <span className="kicker">Good to know</span>
               <h2>Frequently asked questions</h2>
               <p className="block-intro">
-                Answers specific to the {route.from}–{route.to} route.
+                Answers specific to the route from {route.from} to {route.to}.
               </p>
               <RouteFaqAccordion faqs={route.faqs} />
             </div>

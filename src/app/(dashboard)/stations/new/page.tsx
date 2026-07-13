@@ -1,1 +1,1 @@
-export default function PlaceholderPage() { return null; }
+import {EntityCreateForm} from "@/components/dashboard/EntityCreateForm";export default function Page(){return <><div className="dash-page-head"><div><span>NETWORK MANAGEMENT</span><h1>Add station</h1><p>Create a geolocated terminal with opening hours and passenger facilities.</p></div></div><EntityCreateForm kind="station"/></>}

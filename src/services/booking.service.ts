@@ -1,8 +1,7 @@
-/* Mongoose lean documents are dynamic at this repository boundary. */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { randomBytes } from "crypto";
 import { connectDatabase } from "@/lib/mongodb";
-import { findTrip, SERVICE_FEE } from "@/lib/booking/catalog";
+import { SERVICE_FEE } from "@/lib/booking/catalog";
+import {findAvailableTrip} from "@/services/public-catalog.service";
 import { Booking } from "@/models/Booking";
 import { SeatHold } from "@/models/SeatHold";
 import { canUseDevelopmentStore, createDevBooking, findDevBooking, unavailableDevSeats, warnDevelopmentStore } from "@/lib/dev-store";
@@ -11,12 +10,13 @@ import type { z } from "zod";
 import type { createBookingSchema } from "@/validations/booking";
 
 type CreateInput = z.infer<typeof createBookingSchema>;
+export type StoredBooking = Omit<PublicBooking,"id"|"expiresAt"|"ticketId">&{_id:unknown;expiresAt:string|Date;ticketId?:unknown};
 
 function reference(prefix: string) {
   return `${prefix}-${Date.now().toString(36).toUpperCase()}-${randomBytes(3).toString("hex").toUpperCase()}`;
 }
 
-export function serializeBooking(document: Record<string, any>): PublicBooking {
+export function serializeBooking(document: StoredBooking): PublicBooking {
   return {
     id: String(document._id),
     reference: document.reference,
@@ -34,7 +34,7 @@ export function serializeBooking(document: Record<string, any>): PublicBooking {
 }
 
 export async function createBooking(input: CreateInput): Promise<PublicBooking> {
-  const trip = findTrip(input.scheduleId, input.travelDate);
+  const trip = await findAvailableTrip(input.scheduleId, input.travelDate);
   if (!trip) throw new Error("SCHEDULE_NOT_FOUND");
   if (new Date(`${input.travelDate}T${trip.departureTime}:00+03:00`).getTime() <= Date.now()) {
     throw new Error("DEPARTURE_PASSED");
@@ -78,7 +78,7 @@ export async function createBooking(input: CreateInput): Promise<PublicBooking> 
   try {
     const created = await Booking.create({ reference: bookingReference, trip, seats: input.seats, passengers: input.passengers, subtotal, serviceFee: SERVICE_FEE, total: subtotal + SERVICE_FEE, expiresAt });
     await SeatHold.updateMany({ bookingReference }, { booking: created._id });
-    return serializeBooking(created.toObject());
+    return serializeBooking(created.toObject() as unknown as StoredBooking);
   } catch (error) {
     await SeatHold.deleteMany({ bookingReference });
     throw error;
@@ -90,7 +90,7 @@ export async function getBooking(identifier: string): Promise<PublicBooking | nu
   catch (error) { if (!canUseDevelopmentStore()) throw error; warnDevelopmentStore(error); return findDevBooking(identifier); }
   const query = /^[a-f\d]{24}$/i.test(identifier) ? { _id: identifier } : { reference: identifier.toUpperCase() };
   const found = await Booking.findOne(query).lean();
-  return found ? serializeBooking(found as Record<string, any>) : null;
+  return found ? serializeBooking(found as unknown as StoredBooking) : null;
 }
 
 export async function getUnavailableSeats(scheduleId: string, travelDate: string): Promise<string[]> {

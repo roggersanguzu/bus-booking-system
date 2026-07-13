@@ -1,2 +1,1 @@
-import { NextResponse } from "next/server";
-export async function GET() { return NextResponse.json({ message: "Endpoint is not yet available." }, { status: 501 }); }
+import {NextResponse} from "next/server";export async function GET(){return NextResponse.json({endpoint:"/api/auth/signout",message:"Use the NextAuth sign-out endpoint to clear the signed session cookie."});}

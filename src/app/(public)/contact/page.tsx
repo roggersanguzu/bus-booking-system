@@ -16,7 +16,7 @@ import { ContactFaq } from "@/components/contact/ContactFaq";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Reach Nile Star Coaches for bookings, group travel, lost property or general questions — or report a safety concern directly.",
+    "Reach Nile Star Coaches for bookings, group travel, lost property, general questions or a direct safety report.",
 };
 
 const CHANNELS = [
@@ -25,7 +25,7 @@ const CHANNELS = [
     tone: "tone-river",
     title: "Call the head office",
     body: "+256 790 805863",
-    note: "Daily, 5:00 AM – 11:00 PM (EAT)",
+    note: "Daily, 5:00 AM to 11:00 PM (EAT)",
     href: "tel:+256790805863",
   },
   {
@@ -65,7 +65,7 @@ const FAQS = [
     tag: "Groups",
     question: "Do you offer group or charter bookings?",
     answer:
-      "We do — for groups of 15 or more, or full-coach charters, contact our head office directly so we can confirm availability and a group rate.",
+      "Yes. For groups of 15 or more, or full-coach charters, contact our head office to confirm availability and a group rate.",
   },
   {
     tag: "Lost property",
@@ -90,7 +90,7 @@ export default function ContactPage() {
           <h1>Get in touch with Nile Star.</h1>
           <p>
             Questions about a booking, a group trip, or something that
-            happened on the road — reach our Kampala head office directly, or
+            happened on the road, reach our Kampala head office directly or
             use the Safety Center for anything urgent.
           </p>
         </div>
@@ -148,7 +148,7 @@ export default function ContactPage() {
             <div className="info-row">
               <Clock3 size={18} />
               <div>
-                <strong>5:00 AM – 11:00 PM</strong>
+                <strong>5:00 AM to 11:00 PM</strong>
                 <small>Daily, both terminals</small>
               </div>
             </div>

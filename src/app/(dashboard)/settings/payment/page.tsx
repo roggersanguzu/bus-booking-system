@@ -1,1 +1,1 @@
-export default function PlaceholderPage() { return null; }
+import {SettingsForm} from "@/components/dashboard/SettingsForm";import {connectDatabase} from "@/lib/mongodb";import {Settings} from "@/models/Settings";export const dynamic="force-dynamic";export default async function Page(){await connectDatabase();const item=await Settings.findOne({key:"platform"}).lean();return <SettingsForm mode="payment" initial={{paymentMethods:item?.paymentMethods?.length?[...item.paymentMethods]:["mtn_momo","cash"],serviceFeeUGX:0}}/>}

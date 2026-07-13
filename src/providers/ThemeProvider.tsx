@@ -11,12 +11,11 @@ const ThemeContext = createContext<{
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
   useEffect(() => {
-    const saved = localStorage.getItem("nile-star-theme") as Theme | null;
-    const next =
-      saved ??
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    setTheme(next);
+    const saved = localStorage.getItem("nile-star-theme");
+    const next: Theme = saved === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = next;
+    const frame = requestAnimationFrame(() => setTheme(next));
+    return () => cancelAnimationFrame(frame);
   }, []);
   const value = useMemo(
     () => ({

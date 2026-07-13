@@ -3,7 +3,6 @@ import {
   ArrowRight,
   BusFront,
   CheckCircle2,
-  ChevronDown,
   Clock3,
   Headphones,
   MapPin,
@@ -16,13 +15,17 @@ import { SiteShell } from "@/components/layouts/SiteShell";
 import { Reveal } from "@/components/home/Reveal";
 import { RouteRibbon } from "@/components/home/RouteRibbon";
 import { JourneySearchForm } from "@/components/home/JourneySearchForm";
+import { CoachCarousel } from "@/components/home/CoachCarousel";
+import {getPopularRoutes} from "@/services/public-catalog.service";
 import "./(public)/search/search.css";
+import "./landing-cards.css";
+export const dynamic="force-dynamic";
 
-const routes = [
+const fallbackRoutes = [
   {
     from: "Kampala",
     to: "Arua",
-    time: "7–8 hrs",
+    time: "7 to 8 hrs",
     fare: "UGX 55,000",
     departures: "6 daily",
   },
@@ -36,20 +39,21 @@ const routes = [
   {
     from: "Kampala",
     to: "Yumbe",
-    time: "9–10 hrs",
+    time: "9 to 10 hrs",
     fare: "UGX 65,000",
     departures: "2 daily",
   },
   {
     from: "Kampala",
     to: "Paidha",
-    time: "8–9 hrs",
+    time: "8 to 9 hrs",
     fare: "UGX 60,000",
     departures: "2 daily",
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const routes=await getPopularRoutes(fallbackRoutes);
   return (
     <SiteShell>
       <section className="hero">
@@ -58,7 +62,7 @@ export default function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <div className="eyebrow">
-              <ShieldCheck size={15} /> Kampala – Arua · 505km of Nile highway
+              <ShieldCheck size={15} /> Kampala to Arua · 505km of Nile highway
             </div>
             <h1>
               Every kilometer,
@@ -69,7 +73,7 @@ export default function Home() {
             </h1>
             <p>
               Nile Star pairs premium coach travel with live, passenger-powered
-              safety monitoring across the West Nile corridor — because getting
+              safety monitoring across the West Nile corridor, because getting
               there safely matters as much as getting there.
             </p>
             <div className="hero-actions">
@@ -96,60 +100,12 @@ export default function Home() {
             </div>
           </div>
 
-          <RouteRibbon />
+          <div className="hero-media"><CoachCarousel/><RouteRibbon /></div>
         </div>
       </section>
 
       <section id="book" className="search-section">
         <div className="container">
-          <div style={{ display: "none" }} aria-hidden="true"><form className="trip-search" action="/search">
-            <div className="search-title">
-              <span>
-                <Navigation size={18} />
-              </span>
-              <div>
-                <strong>Where are you going?</strong>
-                <small>Find your perfect departure</small>
-              </div>
-            </div>
-            <label>
-              <span>FROM</span>
-              <div>
-                <MapPin size={16} />
-                <select name="from" defaultValue="Kampala">
-                  <option>Kampala</option>
-                  <option>Arua</option>
-                  <option>Koboko</option>
-                </select>
-                <ChevronDown size={15} className="select-chevron" />
-              </div>
-            </label>
-            <button type="button" className="swap" aria-label="Swap stations">
-              ⇄
-            </button>
-            <label>
-              <span>TO</span>
-              <div>
-                <MapPin size={16} />
-                <select name="to" defaultValue="Arua">
-                  <option>Arua</option>
-                  <option>Kampala</option>
-                  <option>Koboko</option>
-                </select>
-                <ChevronDown size={15} className="select-chevron" />
-              </div>
-            </label>
-            <label>
-              <span>DEPARTURE</span>
-              <div>
-                <Clock3 size={16} />
-                <input name="date" type="date" />
-              </div>
-            </label>
-            <button className="button primary search-button">
-              Search trips <ArrowRight size={18} />
-            </button>
-          </form></div>
           <JourneySearchForm />
         </div>
       </section>
@@ -174,7 +130,8 @@ export default function Home() {
           <div className="route-grid">
             {routes.map((route, index) => (
               <Reveal delay={index * 90} key={route.from + route.to}>
-                <article className="route-card">
+                <Link href={`/search?from=${route.from}&to=${route.to}`} className="route-card-link" aria-label={`View ${route.from} to ${route.to} departures`}>
+                <article className="route-card clickable-card">
                   <div className="route-card-top">
                     <span className="route-icon">
                       <BusFront size={20} />
@@ -204,13 +161,11 @@ export default function Home() {
                     </span>
                     <strong>{route.fare}</strong>
                   </div>
-                  <Link
-                    href={`/search?from=${route.from}&to=${route.to}`}
-                    className="card-link"
-                  >
+                  <span className="card-link">
                     View departures <ArrowRight size={16} />
-                  </Link>
+                  </span>
                 </article>
+                </Link>
               </Reveal>
             ))}
           </div>
@@ -247,7 +202,7 @@ export default function Home() {
               <p>
                 Our passenger-powered safety platform lets you share concerns
                 securely and in real time. Your report helps our operations team
-                respond before a risk becomes an emergency — the same corridor
+                respond before a risk becomes an emergency. It is the same corridor
                 families rely on every day.
               </p>
               <div className="safety-features">

@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import {getServerSession} from "next-auth";import {authOptions} from "@/config/auth";
+export async function requireAdminSession(){const session=await getServerSession(authOptions);return session?.user&&["admin","super_admin","manager"].includes(session.user.role)?null:NextResponse.json({error:"Administrator authorization required"},{status:403})}
 
 export function requireAdmin(request: NextRequest): NextResponse | null {
   const configured = process.env.ADMIN_API_KEY;

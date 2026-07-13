@@ -1,1 +1,6 @@
-export default function PlaceholderPage() { return null; }
+import {notFound} from "next/navigation";
+import {RecordDetail} from "@/components/dashboard/RecordDetail";
+import {connectDatabase} from "@/lib/mongodb";
+import {Payment} from "@/models/Payment";
+export const dynamic="force-dynamic";
+export default async function Page({params}:{params:Promise<{routeId:string}>}){const {routeId}=await params;await connectDatabase();const item=await Payment.findById(routeId).populate("booking").lean();if(!item)notFound();const booking=item.booking as unknown as {reference:string};return <RecordDetail eyebrow="REVENUE RECONCILIATION" title={item.reference} description={`UGX ${item.amount.toLocaleString("en-UG")} · ${item.status}`} back="/payments" items={[{label:"Booking",value:booking?.reference||"Unknown"},{label:"Provider reference",value:item.providerReference},{label:"Method",value:item.method.replace("_"," ")},{label:"Phone",value:item.phone},{label:"Booked amount",value:`${item.currency} ${item.amount.toLocaleString("en-UG")}`},{label:"Provider amount",value:`${item.providerCurrency} ${(item.providerAmount??item.amount).toLocaleString("en-UG")}`},{label:"Provider status",value:item.providerStatus||"Pending"},{label:"Failure reason",value:item.failureReason||"None"},{label:"Status",value:item.status}]}/>;}

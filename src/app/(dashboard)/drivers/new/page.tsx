@@ -1,1 +1,1 @@
-export default function PlaceholderPage() { return null; }
+import {EntityCreateForm} from "@/components/dashboard/EntityCreateForm";export default function Page(){return <><div className="dash-page-head"><div><span>CREW MANAGEMENT</span><h1>Add driver</h1><p>Register licence, contact and initial safety information.</p></div></div><EntityCreateForm kind="driver"/></>}

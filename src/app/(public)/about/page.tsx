@@ -20,7 +20,7 @@ const stats = [
   {
     icon: <Clock3 size={20} />,
     value: "12+",
-    label: "Years on the Kampala–Arua corridor",
+    label: "Years on the Kampala to Arua corridor",
   },
   {
     icon: <BusFront size={20} />,
@@ -44,7 +44,7 @@ const values = [
     icon: <ShieldCheck size={22} />,
     tone: "river",
     title: "Safety is not optional",
-    body: "Every driver, every bus, every route is accountable to the same standard — and to the passengers riding with them.",
+    body: "Every driver, bus and route is accountable to the same standard and to every passenger on board.",
   },
   {
     icon: <Users size={22} />,
@@ -56,7 +56,7 @@ const values = [
     icon: <Target size={22} />,
     tone: "alert",
     title: "Evidence over assumption",
-    body: "Every incident report feeds real data — driver history, hotspot routes, repeat patterns — not guesswork.",
+    body: "Every incident report adds evidence from driver history, route hotspots and repeat patterns. Decisions are based on facts.",
   },
   {
     icon: <Sparkles size={22} />,
@@ -83,7 +83,7 @@ const timeline = [
     year: "2024",
     icon: <AlertTriangle size={18} />,
     title: "A corridor in crisis",
-    body: "A rise in serious accidents on the highway — several preceded by warnings passengers had no way to escalate — made clear that safety needed a new approach.",
+    body: "A rise in serious highway accidents made it clear that passenger warnings needed a direct and accountable escalation process.",
   },
   {
     year: "2025",
@@ -121,7 +121,7 @@ const faqs = [
   {
     question: "Do you operate cross-border routes toward South Sudan?",
     answer:
-      "Select terminals offer connecting services toward the border. Availability varies by season — check the route search tool or contact a terminal directly for current schedules.",
+      "Select terminals offer connecting services toward the border. Availability varies by season, so check the route search tool or contact a terminal for current schedules.",
     tag: "Routes",
   },
 ];
@@ -137,7 +137,7 @@ export default function AboutPage() {
             <span>About Nile Star</span>
             <h1>Built on the road we know best.</h1>
             <p>
-              We&rsquo;ve carried passengers along the Kampala–Arua corridor for
+              We&rsquo;ve carried passengers along the Kampala to Arua corridor for
               over a decade. This is the story of the route, the risks we
               stopped looking away from, and the platform we built because of
               them.
@@ -171,15 +171,15 @@ export default function AboutPage() {
               <p>
                 Nile Star started with a single daily coach between Arua and
                 Kampala. Over twelve years, the network grew to serve Koboko,
-                Yumbe and Paidha — but the corridor itself never got easier. The
-                Kampala–Arua highway crosses the Nile at Karuma, winds through
+                Yumbe and Paidha, but the corridor itself never got easier. The
+                Kampala to Arua highway crosses the Nile at Karuma, winds through
                 Pakwach and Purongo, and asks a lot of every driver who takes
                 it.
               </p>
               <p className="pull">
-                A recent run of serious accidents on this road — several of them
+                A recent run of serious accidents on this road, several of them
                 preceded by passengers who noticed something wrong and had no
-                way to act on it — forced an honest reckoning.
+                way to act on it, forced an honest reckoning.
               </p>
               <p>
                 Nile Star&rsquo;s Safety Center exists because our passengers
@@ -197,7 +197,7 @@ export default function AboutPage() {
               <p>
                 A passenger-powered reporting system only works if it&rsquo;s
                 fast, confidential when it needs to be, and tied to real
-                operational consequences — retraining, reassignment, or
+                operational consequences such as retraining, reassignment or
                 suspension of a driver, not just a filed complaint.
               </p>
               <Link href="/safety/report" className="card-link">
@@ -309,7 +309,7 @@ export default function AboutPage() {
               <div className="info-row">
                 <Clock3 size={18} />
                 <div>
-                  <strong>Mon–Sun, 5:00 AM – 10:00 PM</strong>
+                  <strong>Monday to Sunday, 5:00 AM to 10:00 PM</strong>
                   <small>Terminal counter hours</small>
                 </div>
               </div>
@@ -317,7 +317,7 @@ export default function AboutPage() {
                 <BusFront size={18} />
                 <div>
                   <strong>6 daily departures</strong>
-                  <small>On the Arua–Kampala route alone</small>
+                  <small>On the Arua to Kampala route alone</small>
                 </div>
               </div>
             </div>

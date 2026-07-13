@@ -1,2 +1,1 @@
-import { NextResponse } from "next/server";
-export async function GET() { return NextResponse.json({ message: "Endpoint is not yet available." }, { status: 501 }); }
+export {POST} from "@/app/api/momo/callback/route";

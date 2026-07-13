@@ -1,2 +1,1 @@
-import { NextResponse } from "next/server";
-export async function GET() { return NextResponse.json({ message: "Endpoint is not yet available." }, { status: 501 }); }
+import {NextResponse} from "next/server";import {getServerSession} from "next-auth";import {authOptions} from "@/config/auth";export async function GET(){const session=await getServerSession(authOptions);return session?NextResponse.json({session,refreshed:true}):NextResponse.json({error:"No active session"},{status:401});}

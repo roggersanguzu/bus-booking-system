@@ -26,8 +26,6 @@ export function ScheduleTable({
   const router = useRouter();
   const [liveDepartures, setLiveDepartures] = useState(departures);
 
-  // Lightweight simulation of live seat-hold updates, the way the real
-  // booking.service.ts would push via a polling query or a socket event.
   useEffect(() => {
     const interval = setInterval(() => {
       setLiveDepartures((current) =>
@@ -65,7 +63,7 @@ export function ScheduleTable({
             const fare = departure.busClass === "Premium" ? premiumFareUGX : classicFareUGX;
             const soldOut = state === "soldout";
             return (
-              <tr key={departure.id}>
+              <tr key={departure.id} className={soldOut?"sold-out-row":"clickable-schedule"} role={!soldOut?"link":undefined} tabIndex={!soldOut?0:undefined} onClick={()=>!soldOut&&router.push(`/booking/${departure.id}?route=${routeSlug}&class=${departure.busClass.toLowerCase()}`)} onKeyDown={event=>{if(!soldOut&&(event.key==="Enter"||event.key===" "))router.push(`/booking/${departure.id}?route=${routeSlug}&class=${departure.busClass.toLowerCase()}`)}}>
                 <td className="mono">{departure.time}</td>
                 <td>{departure.busClass}</td>
                 <td className="mono muted-cell">{departure.busPlate}</td>
@@ -80,11 +78,10 @@ export function ScheduleTable({
                     type="button"
                     className="button primary schedule-select"
                     disabled={soldOut}
-                    onClick={() =>
+                    onClick={(event) => {event.stopPropagation();
                       router.push(
                         `/booking/${departure.id}?route=${routeSlug}&class=${departure.busClass.toLowerCase()}`,
-                      )
-                    }
+                      );}}
                   >
                     {soldOut ? "Unavailable" : "Select"} <ArrowRight size={14} />
                   </button>

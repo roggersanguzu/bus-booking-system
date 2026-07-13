@@ -1,1 +1,1 @@
-export default function PlaceholderPage() { return null; }
+import {getServerSession} from "next-auth";import {authOptions} from "@/config/auth";import {AdminUserForm} from "@/components/dashboard/AdminUserForm";export default async function Page(){const session=await getServerSession(authOptions);return <><div className="dash-page-head"><div><span>IDENTITY & ACCESS</span><h1>Create user account</h1><p>Issue named credentials and assign an operating role.</p></div></div><AdminUserForm canCreate={session?.user.role==="super_admin"}/></>}

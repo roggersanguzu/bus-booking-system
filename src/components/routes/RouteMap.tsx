@@ -27,7 +27,7 @@ export function RouteMap({ route }: { route: RouteRecord }) {
               ) : (
                 <p>
                   {stop.kind === "origin"
-                    ? "Boarding point — arrive 30 minutes early."
+                    ? "Boarding point. Arrive 30 minutes early."
                     : stop.kind === "destination"
                       ? "Final stop for this route."
                       : "Scheduled stop, brief boarding window only."}

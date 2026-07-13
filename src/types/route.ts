@@ -3,10 +3,8 @@ export type StopKind = "origin" | "waypoint" | "risk" | "destination";
 export interface RouteStop {
   id: string;
   name: string;
-  /** Minutes from departure at the origin terminal. */
   offsetMinutes: number;
   kind: StopKind;
-  /** Only present for kind === "risk" — shown in the corridor safety panel. */
   riskNote?: string;
 }
 
@@ -14,7 +12,7 @@ export type BusClass = "Classic" | "Premium";
 
 export interface Departure {
   id: string;
-  time: string; // "HH:mm"
+  time: string;
   busClass: BusClass;
   busPlate: string;
   totalSeats: number;
@@ -38,8 +36,8 @@ export interface RouteRecord {
   classicFareUGX: number;
   premiumFareUGX: number;
   departuresPerDay: number;
-  onTimePerformance: number; // 0-100
-  rating: number; // 0-5
+  onTimePerformance: number;
+  rating: number;
   crossBorder?: boolean;
   summary: string;
   heroNote: string;

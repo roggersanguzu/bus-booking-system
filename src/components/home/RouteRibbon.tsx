@@ -9,17 +9,15 @@ export function RouteRibbon() {
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
+    const preferenceFrame = requestAnimationFrame(() => setReducedMotion(mq.matches));
 
     const el = pathRef.current;
     if (el) {
-      // Measure the real path length so the draw-in animation traces the
-      // exact line, instead of guessing a dash length that doesn't match.
       const length = el.getTotalLength();
       el.style.setProperty("--path-length", String(length));
     }
     const frame = requestAnimationFrame(() => setReady(true));
-    return () => cancelAnimationFrame(frame);
+    return () => { cancelAnimationFrame(frame); cancelAnimationFrame(preferenceFrame); };
   }, []);
 
   return (
@@ -81,7 +79,7 @@ export function RouteRibbon() {
         <ShieldCheck size={22} />
         <span>
           <strong>Karuma crossing</strong>
-          <small>Monitored in real time — every trip, every driver</small>
+          <small>Monitored in real time for every trip and every driver</small>
         </span>
       </div>
     </div>

@@ -4,9 +4,9 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { LoaderCircle, Search } from "lucide-react";
 
-export function BookingLookup() {
+export function BookingLookup({initialReference=""}:{initialReference?:string}) {
   const router = useRouter();
-  const [reference, setReference] = useState("");
+  const [reference, setReference] = useState(initialReference.toUpperCase());
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const submit = async (event: FormEvent) => {

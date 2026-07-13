@@ -1,13 +1,12 @@
-/* Populated Mongoose documents are normalized immediately into public types. */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import QRCode from "qrcode";
 import { connectDatabase } from "@/lib/mongodb";
 import { Ticket } from "@/models/Ticket";
-import { serializeBooking } from "@/services/booking.service";
+import { serializeBooking, type StoredBooking } from "@/services/booking.service";
 import type { PublicTicket } from "@/types/booking";
 import { canUseDevelopmentStore, findDevTicket, warnDevelopmentStore } from "@/lib/dev-store";
 
-function serializeTicket(ticket: Record<string, any>): PublicTicket {
+type StoredTicket={_id:unknown;ticketNumber:string;verificationCode:string;status:PublicTicket["status"];issuedAt:string|Date;booking:StoredBooking};
+function serializeTicket(ticket: StoredTicket): PublicTicket {
   return {
     id: String(ticket._id),
     ticketNumber: ticket.ticketNumber,
@@ -25,7 +24,7 @@ export async function getTicket(identifier: string): Promise<PublicTicket | null
     ? { _id: identifier }
     : { $or: [{ ticketNumber: identifier.toUpperCase() }, { verificationCode: identifier }] };
   const ticket = await Ticket.findOne(query).populate("booking").lean();
-  return ticket ? serializeTicket(ticket as Record<string, any>) : null;
+  return ticket ? serializeTicket(ticket as unknown as StoredTicket) : null;
 }
 
 export async function verifyTicket(code: string): Promise<PublicTicket | null> {

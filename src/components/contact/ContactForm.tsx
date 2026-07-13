@@ -73,7 +73,7 @@ export function ContactForm() {
         <CheckCircle2 />
         <h2>Message sent</h2>
         <p>
-          Thanks, {form.name.split(" ")[0] || "there"} — our team typically replies within one
+          Thanks, {form.name.split(" ")[0] || "there"}. Our team typically replies within one
           business day. Keep this reference for your records.
         </p>
         <strong className="mono">{reference}</strong>
@@ -97,7 +97,7 @@ export function ContactForm() {
         <ShieldAlert />
         <div>
           <h2>Send us a message</h2>
-          <p>We read every message — booking, feedback, or a general question.</p>
+          <p>We read every booking question, feedback message and general enquiry.</p>
         </div>
       </div>
 

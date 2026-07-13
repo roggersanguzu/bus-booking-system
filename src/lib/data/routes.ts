@@ -1,11 +1,5 @@
 import type { RouteRecord } from "@/types/route";
 
-/**
- * Placeholder operational data for the Kampala–West Nile corridor.
- * Swap for a `route.repository.ts` + MongoDB read once the Data Layer
- * phase lands — the shape (`RouteRecord`) is designed to map 1:1 onto
- * the eventual `Route` + `Schedule` Mongoose models.
- */
 export const routes: RouteRecord[] = [
   {
     slug: "kampala-arua",
@@ -14,7 +8,7 @@ export const routes: RouteRecord[] = [
     fromTerminal: "Bombo Road Terminal",
     toTerminal: "Oli River Terminal",
     distanceKm: 505,
-    durationLabel: "7–8 hrs",
+    durationLabel: "7 to 8 hrs",
     durationMinutes: 450,
     classicFareUGX: 55000,
     premiumFareUGX: 72000,
@@ -22,7 +16,7 @@ export const routes: RouteRecord[] = [
     onTimePerformance: 91,
     rating: 4.6,
     summary:
-      "Our flagship route and the backbone of the West Nile corridor — six daily departures connecting the capital to Arua City.",
+      "Our flagship West Nile route has six daily departures connecting Kampala to Arua City.",
     heroNote: "The route most families rely on every week.",
     stops: [
       { id: "kla", name: "Kampala", offsetMinutes: 0, kind: "origin" },
@@ -39,7 +33,7 @@ export const routes: RouteRecord[] = [
         name: "Purongo",
         offsetMinutes: 270,
         kind: "risk",
-        riskNote: "Blind rises through the park boundary — overtaking reports logged here.",
+        riskNote: "Blind rises through the park boundary. Overtaking reports are logged here.",
       },
       {
         id: "pakwach",
@@ -59,15 +53,15 @@ export const routes: RouteRecord[] = [
       { id: "kla-arua-2200", time: "22:00", busClass: "Classic", busPlate: "UBG 981D", totalSeats: 60, availableSeats: 26 },
     ],
     safetyNotes: [
-      "The Karuma–Purongo–Pakwach stretch is monitored under our high-risk corridor programme after a rise in reckless-driving reports.",
-      "Every Premium departure on this route now runs with a co-driver on the Karuma–Pakwach leg.",
+      "The Karuma, Purongo and Pakwach stretch is monitored under our high-risk corridor programme after a rise in reckless-driving reports.",
+      "Every Premium departure on this route now runs with a co-driver between Karuma and Pakwach.",
       "GPS trip data on this corridor is reviewed daily; two drivers were retrained after passenger reports this quarter.",
     ],
     faqs: [
       {
         question: "Where exactly do I board in Kampala?",
         answer:
-          "All Arua departures leave from our Bombo Road terminal. Arrive at least 30 minutes before departure — boarding closes 10 minutes prior.",
+          "All Arua departures leave from our Bombo Road terminal. Arrive at least 30 minutes before departure. Boarding closes 10 minutes prior.",
       },
       {
         question: "Can I choose Premium seating for extra legroom?",
@@ -114,7 +108,7 @@ export const routes: RouteRecord[] = [
         name: "Purongo",
         offsetMinutes: 270,
         kind: "risk",
-        riskNote: "Blind rises through the park boundary — overtaking reports logged here.",
+        riskNote: "Blind rises through the park boundary. Overtaking reports are logged here.",
       },
       {
         id: "pakwach",
@@ -131,8 +125,8 @@ export const routes: RouteRecord[] = [
       { id: "kla-koboko-1930", time: "19:30", busClass: "Premium", busPlate: "UBK 118N", totalSeats: 60, availableSeats: 34 },
     ],
     safetyNotes: [
-      "Shares the flagged Karuma–Pakwach segment with the Arua trunk route — the same monitoring protocol applies.",
-      "Border-adjacent evening departure runs with an additional conductor for the Arua–Koboko leg.",
+      "This route shares the monitored Karuma to Pakwach segment with the Arua trunk route.",
+      "The border-adjacent evening departure runs with an additional conductor between Arua and Koboko.",
     ],
     faqs: [
       {
@@ -148,7 +142,7 @@ export const routes: RouteRecord[] = [
       {
         question: "What documents do I need for cross-border connections?",
         answer:
-          "A valid national ID or passport. Nile Star does not process border formalities — please confirm requirements with immigration in advance.",
+          "A valid national ID or passport. Nile Star does not process border formalities. Confirm requirements with immigration in advance.",
       },
     ],
   },
@@ -159,7 +153,7 @@ export const routes: RouteRecord[] = [
     fromTerminal: "Bombo Road Terminal",
     toTerminal: "Yumbe Taxi Park",
     distanceKm: 526,
-    durationLabel: "9–10 hrs",
+    durationLabel: "9 to 10 hrs",
     durationMinutes: 570,
     classicFareUGX: 65000,
     premiumFareUGX: 85000,
@@ -184,7 +178,7 @@ export const routes: RouteRecord[] = [
         name: "Purongo",
         offsetMinutes: 270,
         kind: "risk",
-        riskNote: "Blind rises through the park boundary — overtaking reports logged here.",
+        riskNote: "Blind rises through the park boundary. Overtaking reports are logged here.",
       },
       {
         id: "pakwach",
@@ -201,7 +195,7 @@ export const routes: RouteRecord[] = [
       { id: "kla-yumbe-2000", time: "20:00", busClass: "Classic", busPlate: "UBH 275W", totalSeats: 60, availableSeats: 8 },
     ],
     safetyNotes: [
-      "Shares the flagged Karuma–Pakwach segment with the Arua trunk route — the same monitoring protocol applies.",
+      "This route shares the monitored Karuma to Pakwach segment with the Arua trunk route.",
       "Drivers on this route rotate every 5 hours on the return leg to reduce fatigue-related risk.",
     ],
     faqs: [
@@ -228,7 +222,7 @@ export const routes: RouteRecord[] = [
     fromTerminal: "Bombo Road Terminal",
     toTerminal: "Paidha Main Stage",
     distanceKm: 498,
-    durationLabel: "8–9 hrs",
+    durationLabel: "8 to 9 hrs",
     durationMinutes: 510,
     classicFareUGX: 60000,
     premiumFareUGX: 78000,
@@ -263,18 +257,18 @@ export const routes: RouteRecord[] = [
       { id: "kla-paidha-1900", time: "19:00", busClass: "Premium", busPlate: "UBK 054Z", totalSeats: 60, availableSeats: 39 },
     ],
     safetyNotes: [
-      "Shares the flagged Karuma–Pakwach segment with the Arua trunk route — the same monitoring protocol applies.",
-      "The Nebbi–Paidha escarpment leg has a 60km/h speed cap enforced via telematics.",
+      "This route shares the monitored Karuma to Pakwach segment with the Arua trunk route.",
+      "The Nebbi to Paidha escarpment leg has a 60km/h speed cap enforced through telematics.",
     ],
     faqs: [
       {
         question: "Does the bus pass through Nebbi town?",
-        answer: "Yes — Nebbi is a scheduled stop with a short break for passengers roughly 6.5 hours into the journey.",
+        answer: "Yes. Nebbi is a scheduled stop with a short passenger break roughly 6.5 hours into the journey.",
       },
       {
         question: "Is this route affected by seasonal rains?",
         answer:
-          "The escarpment section can slow travel times in April–May and October–November. Check your ticket page for live delay notices.",
+          "The escarpment section can slow travel times during April and May, and during October and November. Check your ticket page for live delay notices.",
       },
       {
         question: "Can I track the bus once it leaves Nebbi?",
