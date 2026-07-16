@@ -1,2 +1,3 @@
 import { SearchBar } from "@/components/common/SearchBar";
-export function JourneySearchForm() { return <SearchBar initialFrom="Kampala" initialTo="Arua"/>; }
+import { ugandaDate } from "@/lib/date";
+export function JourneySearchForm() { return <SearchBar initialFrom="Kampala" initialTo="Arua" initialDate={ugandaDate(1)} minDate={ugandaDate()}/>; }

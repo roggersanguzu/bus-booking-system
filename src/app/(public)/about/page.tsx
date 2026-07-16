@@ -70,7 +70,7 @@ const timeline = [
   {
     year: "2013",
     icon: <Sparkles size={18} />,
-    title: "Nile Star founded",
+    title: "Bus Booking founded",
     body: "Began with a single daily service linking Arua and Kampala.",
   },
   {
@@ -134,11 +134,11 @@ export default function AboutPage() {
         <div className="hero-orb orb-two" aria-hidden="true" />
         <div className="container">
           <Reveal>
-            <span>About Nile Star</span>
+            <span>About Bus Booking</span>
             <h1>Built on the road we know best.</h1>
             <p>
-              We&rsquo;ve carried passengers along the Kampala to Arua corridor for
-              over a decade. This is the story of the route, the risks we
+              We&rsquo;ve carried passengers along the Kampala to Arua corridor
+              for over a decade. This is the story of the route, the risks we
               stopped looking away from, and the platform we built because of
               them.
             </p>
@@ -169,12 +169,12 @@ export default function AboutPage() {
               <span className="kicker">Our story</span>
               <h2>A route through West Nile, and a company built around it</h2>
               <p>
-                Nile Star started with a single daily coach between Arua and
+                Bus Booking started with a single daily coach between Arua and
                 Kampala. Over twelve years, the network grew to serve Koboko,
                 Yumbe and Paidha, but the corridor itself never got easier. The
-                Kampala to Arua highway crosses the Nile at Karuma, winds through
-                Pakwach and Purongo, and asks a lot of every driver who takes
-                it.
+                Kampala to Arua highway crosses the Nile at Karuma, winds
+                through Pakwach and Purongo, and asks a lot of every driver who
+                takes it.
               </p>
               <p className="pull">
                 A recent run of serious accidents on this road, several of them
@@ -182,7 +182,7 @@ export default function AboutPage() {
                 way to act on it, forced an honest reckoning.
               </p>
               <p>
-                Nile Star&rsquo;s Safety Center exists because our passengers
+                Bus Booking&rsquo;s Safety Center exists because our passengers
                 deserved a way to speak up before a warning sign became a
                 headline.
               </p>
@@ -237,7 +237,7 @@ export default function AboutPage() {
               <div>
                 <span className="kicker">Milestones</span>
                 <h2>How we got here</h2>
-                <p>The moments that shaped how Nile Star operates today.</p>
+                <p>The moments that shaped how Bus Booking operates today.</p>
               </div>
             </div>
           </Reveal>

@@ -16,7 +16,7 @@ import { ContactFaq } from "@/components/contact/ContactFaq";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Reach Nile Star Coaches for bookings, group travel, lost property, general questions or a direct safety report.",
+    "Reach Bus Booking App for bookings, group travel, lost property, general questions or a direct safety report.",
 };
 
 const CHANNELS = [
@@ -87,11 +87,11 @@ export default function ContactPage() {
       <section className="page-hero">
         <div className="container">
           <span>We&rsquo;re here to help</span>
-          <h1>Get in touch with Nile Star.</h1>
+          <h1>Get in touch with Bus Booking.</h1>
           <p>
-            Questions about a booking, a group trip, or something that
-            happened on the road, reach our Kampala head office directly or
-            use the Safety Center for anything urgent.
+            Questions about a booking, a group trip, or something that happened
+            on the road, reach our Kampala head office directly or use the
+            Safety Center for anything urgent.
           </p>
         </div>
       </section>
@@ -100,11 +100,17 @@ export default function ContactPage() {
         <div className="container">
           <div className="values-grid">
             {CHANNELS.map((channel) => (
-              <Link href={channel.href} key={channel.title} className={`value-card ${channel.tone}`}>
+              <Link
+                href={channel.href}
+                key={channel.title}
+                className={`value-card ${channel.tone}`}
+              >
                 <span>{channel.icon}</span>
                 <h3>{channel.title}</h3>
                 <p>
-                  <strong style={{ display: "block", color: "var(--text)" }}>{channel.body}</strong>
+                  <strong style={{ display: "block", color: "var(--text)" }}>
+                    {channel.body}
+                  </strong>
                   {channel.note}
                 </p>
               </Link>
@@ -157,7 +163,10 @@ export default function ContactPage() {
               <div>
                 <strong>Travelling right now?</strong>
                 <small>
-                  <Link href="/safety/report" style={{ color: "var(--gold)", fontWeight: 700 }}>
+                  <Link
+                    href="/safety/report"
+                    style={{ color: "var(--gold)", fontWeight: 700 }}
+                  >
                     Open the Safety Center
                   </Link>{" "}
                   instead of waiting for a reply.

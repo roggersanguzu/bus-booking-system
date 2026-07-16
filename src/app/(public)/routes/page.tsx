@@ -8,7 +8,7 @@ import "./routes.css";
 export const metadata: Metadata = {
   title: "Routes",
   description:
-    "Explore Nile Star Coaches routes between Kampala and West Nile, including schedules, fares and live safety monitoring.",
+    "Explore Bus Booking App routes between Kampala and West Nile, including schedules, fares and live safety monitoring.",
 };
 
 export default function RoutesPage() {
@@ -17,56 +17,28 @@ export default function RoutesPage() {
 
   return (
     <SiteShell>
-      <section className="page-hero">
-        <div className="container">
-          <span>Kampala ⇄ West Nile network</span>
-          <h1>Every route we run, one page.</h1>
-          <p>
-            Compare schedules, fares and safety coverage across the whole Nile
-            Star network before you book, from the flagship Arua trunk route
-            to the border-adjacent branches.
-          </p>
+      <section className="network-page-hero">
+        <div className="container network-hero-layout">
+          <div className="network-hero-copy">
+            <span><i /> UGANDA-WIDE LIVE COACH NETWORK</span>
+            <h1>One search.<br />Every road ahead.</h1>
+            <p>
+              Compare live schedules, clear fares and available seats across
+              Uganda—then open a route and book in a few confident steps.
+            </p>
+          </div>
+          <div className="network-overview" aria-label="Network overview">
+            <div><BusFront size={17} /><span><strong>{stats.totalDepartures}</strong> departures today</span></div>
+            <div><MapPinned size={17} /><span><strong>{stats.destinations}</strong> destinations</span></div>
+            <div><Gauge size={17} /><span><strong>{stats.avgOnTime}%</strong> on time</span></div>
+            <div><Star size={17} /><span><strong>{stats.avgRating}</strong> passenger rating</span></div>
+          </div>
         </div>
       </section>
 
-      <section>
+      <section className="network-directory">
         <div className="container">
           <RouteExplorer routes={routes} />
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="stats-band">
-            <div className="stat-cell">
-              <span className="stat-icon">
-                <BusFront size={18} />
-              </span>
-              <strong>{stats.totalDepartures}</strong>
-              <span className="stat-label">Daily departures across the network</span>
-            </div>
-            <div className="stat-cell">
-              <span className="stat-icon">
-                <MapPinned size={18} />
-              </span>
-              <strong>{stats.destinations}</strong>
-              <span className="stat-label">Destinations served from Kampala</span>
-            </div>
-            <div className="stat-cell">
-              <span className="stat-icon">
-                <Gauge size={18} />
-              </span>
-              <strong>{stats.avgOnTime}%</strong>
-              <span className="stat-label">Average on-time performance</span>
-            </div>
-            <div className="stat-cell">
-              <span className="stat-icon">
-                <Star size={18} />
-              </span>
-              <strong>{stats.avgRating}</strong>
-              <span className="stat-label">Average passenger rating</span>
-            </div>
-          </div>
         </div>
       </section>
     </SiteShell>

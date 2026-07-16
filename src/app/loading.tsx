@@ -1,3 +1,17 @@
-import {BusFront,MapPin,ShieldCheck,Star,TicketCheck} from "lucide-react";
+import { BusFront } from "lucide-react";
 
-export default function Loading(){return <main className="nile-loader" role="status" aria-live="polite" aria-label="Loading Nile Star Coaches"><div className="nile-loader-glow"/><section className="nile-loader-card"><header><span className="nile-loader-brand"><i><Star fill="currentColor"/></i><b>NILE STAR<small>COACHES</small></b></span><span className="nile-loader-secure"><ShieldCheck/> SAFE JOURNEY SYSTEM</span></header><div className="nile-loader-route"><div className="nile-loader-city"><MapPin/><span><small>DEPARTING</small><strong>Kampala</strong></span></div><div className="nile-loader-track"><i/><i/><i/><span className="nile-loader-bus"><BusFront/></span></div><div className="nile-loader-city destination"><MapPin/><span><small>ARRIVING</small><strong>West Nile</strong></span></div></div><div className="nile-loader-copy"><span>PREPARING YOUR JOURNEY</span><h1>Getting your trip ready</h1><p>Checking departures, seat availability and the latest route information.</p></div><div className="nile-loader-progress"><i/><span/></div><footer><span><TicketCheck/> Secure booking</span><span><BusFront/> 60-seat coaches</span><span><ShieldCheck/> Safety monitored</span></footer></section><span className="sr-only">Please wait while Nile Star prepares your journey.</span></main>}
+export default function Loading() {
+  return (
+    <main className="app-spinner-page" role="status" aria-live="polite" aria-label="Loading">
+      <div className="advanced-spinner" aria-hidden="true">
+        <span className="spinner-orbit orbit-one"><i /></span>
+        <span className="spinner-orbit orbit-two"><i /></span>
+        <span className="spinner-core"><BusFront /></span>
+        <span className="spinner-scan" />
+      </div>
+      <strong>Loading your journey</strong>
+      <span className="spinner-status"><i /> Connecting to live departures</span>
+      <span className="sr-only">Bus Booking App is loading.</span>
+    </main>
+  );
+}

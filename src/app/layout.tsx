@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { Fraunces, Manrope, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 
-const display = Fraunces({
+const display = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-display",
   weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
 });
 
 const body = Manrope({
@@ -26,9 +25,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
   ),
-  title: { default: "Nile Star Coaches", template: "%s | Nile Star Coaches" },
+  title: { default: "Bus Booking App", template: "%s | Bus Booking App" },
   description:
-    "Book premium coach travel between Kampala and Arua, track your trip, and report safety concerns in real time.",
+    "Search, book, pay and track intercity coach journeys in real time.",
 };
 
 export default function RootLayout({

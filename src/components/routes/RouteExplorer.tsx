@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, Radio, Search, SlidersHorizontal, X } from "lucide-react";
 import type { RouteRecord } from "@/types/route";
 import { RouteCard } from "@/components/routes/RouteCard";
 
@@ -53,7 +53,14 @@ export function RouteExplorer({ routes }: { routes: RouteRecord[] }) {
   const hasActiveFilters = query.trim().length > 0 || destination !== "all";
 
   return (
-    <div>
+    <div className="network-explorer">
+      <header className="explorer-head">
+        <div>
+          <span><Radio size={13} /> LIVE ROUTE DIRECTORY</span>
+          <h2>Find the right departure.</h2>
+        </div>
+        <p><i /> Schedules and seat counts update live</p>
+      </header>
       <div className="filter-bar" role="search">
         <label className="filter-search">
           <Search size={16} />
@@ -86,6 +93,7 @@ export function RouteExplorer({ routes }: { routes: RouteRecord[] }) {
               </option>
             ))}
           </select>
+          <ChevronDown className="filter-chevron" size={15} />
         </label>
 
         <label className="filter-select">
@@ -99,12 +107,13 @@ export function RouteExplorer({ routes }: { routes: RouteRecord[] }) {
               </option>
             ))}
           </select>
+          <ChevronDown className="filter-chevron" size={15} />
         </label>
       </div>
 
       <div className="results-meta" aria-live="polite">
         <span>
-          {filtered.length} route{filtered.length === 1 ? "" : "s"} found
+          <b>{filtered.length}</b> route{filtered.length === 1 ? "" : "s"} ready to book
         </span>
         {hasActiveFilters && (
           <button
@@ -115,7 +124,7 @@ export function RouteExplorer({ routes }: { routes: RouteRecord[] }) {
               setDestination("all");
             }}
           >
-            Reset filters
+            <X size={13} /> Clear filters
           </button>
         )}
       </div>

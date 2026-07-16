@@ -33,7 +33,8 @@ export const routes: RouteRecord[] = [
         name: "Purongo",
         offsetMinutes: 270,
         kind: "risk",
-        riskNote: "Blind rises through the park boundary. Overtaking reports are logged here.",
+        riskNote:
+          "Blind rises through the park boundary. Overtaking reports are logged here.",
       },
       {
         id: "pakwach",
@@ -42,15 +43,62 @@ export const routes: RouteRecord[] = [
         kind: "risk",
         riskNote: "Nile bridge crossing with frequent heavy-truck congestion.",
       },
-      { id: "arua", name: "Arua City", offsetMinutes: 450, kind: "destination" },
+      {
+        id: "arua",
+        name: "Arua City",
+        offsetMinutes: 450,
+        kind: "destination",
+      },
     ],
     departures: [
-      { id: "kla-arua-0600", time: "06:00", busClass: "Premium", busPlate: "UBH 214X", totalSeats: 60, availableSeats: 37 },
-      { id: "kla-arua-0800", time: "08:00", busClass: "Classic", busPlate: "UBG 552K", totalSeats: 60, availableSeats: 21 },
-      { id: "kla-arua-1030", time: "10:30", busClass: "Classic", busPlate: "UBH 087M", totalSeats: 60, availableSeats: 3 },
-      { id: "kla-arua-1400", time: "14:00", busClass: "Premium", busPlate: "UBJ 761T", totalSeats: 60, availableSeats: 45 },
-      { id: "kla-arua-1800", time: "18:00", busClass: "Classic", busPlate: "UBH 330P", totalSeats: 60, availableSeats: 0 },
-      { id: "kla-arua-2200", time: "22:00", busClass: "Classic", busPlate: "UBG 981D", totalSeats: 60, availableSeats: 26 },
+      {
+        id: "kla-arua-0600",
+        time: "06:00",
+        busClass: "Premium",
+        busPlate: "UBH 214X",
+        totalSeats: 60,
+        availableSeats: 37,
+      },
+      {
+        id: "kla-arua-0800",
+        time: "08:00",
+        busClass: "Classic",
+        busPlate: "UBG 552K",
+        totalSeats: 60,
+        availableSeats: 21,
+      },
+      {
+        id: "kla-arua-1030",
+        time: "10:30",
+        busClass: "Classic",
+        busPlate: "UBH 087M",
+        totalSeats: 60,
+        availableSeats: 3,
+      },
+      {
+        id: "kla-arua-1400",
+        time: "14:00",
+        busClass: "Premium",
+        busPlate: "UBJ 761T",
+        totalSeats: 60,
+        availableSeats: 45,
+      },
+      {
+        id: "kla-arua-1800",
+        time: "18:00",
+        busClass: "Classic",
+        busPlate: "UBH 330P",
+        totalSeats: 60,
+        availableSeats: 0,
+      },
+      {
+        id: "kla-arua-2200",
+        time: "22:00",
+        busClass: "Classic",
+        busPlate: "UBG 981D",
+        totalSeats: 60,
+        availableSeats: 26,
+      },
     ],
     safetyNotes: [
       "The Karuma, Purongo and Pakwach stretch is monitored under our high-risk corridor programme after a rise in reckless-driving reports.",
@@ -108,7 +156,8 @@ export const routes: RouteRecord[] = [
         name: "Purongo",
         offsetMinutes: 270,
         kind: "risk",
-        riskNote: "Blind rises through the park boundary. Overtaking reports are logged here.",
+        riskNote:
+          "Blind rises through the park boundary. Overtaking reports are logged here.",
       },
       {
         id: "pakwach",
@@ -121,8 +170,22 @@ export const routes: RouteRecord[] = [
       { id: "koboko", name: "Koboko", offsetMinutes: 540, kind: "destination" },
     ],
     departures: [
-      { id: "kla-koboko-0700", time: "07:00", busClass: "Classic", busPlate: "UBJ 402L", totalSeats: 60, availableSeats: 14 },
-      { id: "kla-koboko-1930", time: "19:30", busClass: "Premium", busPlate: "UBK 118N", totalSeats: 60, availableSeats: 34 },
+      {
+        id: "kla-koboko-0700",
+        time: "07:00",
+        busClass: "Classic",
+        busPlate: "UBJ 402L",
+        totalSeats: 60,
+        availableSeats: 14,
+      },
+      {
+        id: "kla-koboko-1930",
+        time: "19:30",
+        busClass: "Premium",
+        busPlate: "UBK 118N",
+        totalSeats: 60,
+        availableSeats: 34,
+      },
     ],
     safetyNotes: [
       "This route shares the monitored Karuma to Pakwach segment with the Arua trunk route.",
@@ -142,7 +205,7 @@ export const routes: RouteRecord[] = [
       {
         question: "What documents do I need for cross-border connections?",
         answer:
-          "A valid national ID or passport. Nile Star does not process border formalities. Confirm requirements with immigration in advance.",
+          "A valid national ID or passport. Bus Booking App does not process border formalities. Confirm requirements with immigration in advance.",
       },
     ],
   },
@@ -178,7 +241,8 @@ export const routes: RouteRecord[] = [
         name: "Purongo",
         offsetMinutes: 270,
         kind: "risk",
-        riskNote: "Blind rises through the park boundary. Overtaking reports are logged here.",
+        riskNote:
+          "Blind rises through the park boundary. Overtaking reports are logged here.",
       },
       {
         id: "pakwach",
@@ -191,8 +255,22 @@ export const routes: RouteRecord[] = [
       { id: "yumbe", name: "Yumbe", offsetMinutes: 570, kind: "destination" },
     ],
     departures: [
-      { id: "kla-yumbe-0730", time: "07:30", busClass: "Classic", busPlate: "UBJ 640R", totalSeats: 60, availableSeats: 19 },
-      { id: "kla-yumbe-2000", time: "20:00", busClass: "Classic", busPlate: "UBH 275W", totalSeats: 60, availableSeats: 8 },
+      {
+        id: "kla-yumbe-0730",
+        time: "07:30",
+        busClass: "Classic",
+        busPlate: "UBJ 640R",
+        totalSeats: 60,
+        availableSeats: 19,
+      },
+      {
+        id: "kla-yumbe-2000",
+        time: "20:00",
+        busClass: "Classic",
+        busPlate: "UBH 275W",
+        totalSeats: 60,
+        availableSeats: 8,
+      },
     ],
     safetyNotes: [
       "This route shares the monitored Karuma to Pakwach segment with the Arua trunk route.",
@@ -206,7 +284,8 @@ export const routes: RouteRecord[] = [
       },
       {
         question: "How far is Yumbe Taxi Park from the town centre?",
-        answer: "It sits in the centre of Yumbe town, a short walk from most guesthouses and NGO compounds.",
+        answer:
+          "It sits in the centre of Yumbe town, a short walk from most guesthouses and NGO compounds.",
       },
       {
         question: "Can I reschedule if my departure changes?",
@@ -253,8 +332,22 @@ export const routes: RouteRecord[] = [
       { id: "paidha", name: "Paidha", offsetMinutes: 510, kind: "destination" },
     ],
     departures: [
-      { id: "kla-paidha-0800", time: "08:00", busClass: "Classic", busPlate: "UBG 803Y", totalSeats: 60, availableSeats: 24 },
-      { id: "kla-paidha-1900", time: "19:00", busClass: "Premium", busPlate: "UBK 054Z", totalSeats: 60, availableSeats: 39 },
+      {
+        id: "kla-paidha-0800",
+        time: "08:00",
+        busClass: "Classic",
+        busPlate: "UBG 803Y",
+        totalSeats: 60,
+        availableSeats: 24,
+      },
+      {
+        id: "kla-paidha-1900",
+        time: "19:00",
+        busClass: "Premium",
+        busPlate: "UBK 054Z",
+        totalSeats: 60,
+        availableSeats: 39,
+      },
     ],
     safetyNotes: [
       "This route shares the monitored Karuma to Pakwach segment with the Arua trunk route.",
@@ -263,7 +356,8 @@ export const routes: RouteRecord[] = [
     faqs: [
       {
         question: "Does the bus pass through Nebbi town?",
-        answer: "Yes. Nebbi is a scheduled stop with a short passenger break roughly 6.5 hours into the journey.",
+        answer:
+          "Yes. Nebbi is a scheduled stop with a short passenger break roughly 6.5 hours into the journey.",
       },
       {
         question: "Is this route affected by seasonal rains?",
@@ -272,33 +366,110 @@ export const routes: RouteRecord[] = [
       },
       {
         question: "Can I track the bus once it leaves Nebbi?",
-        answer: "Yes, live tracking covers the full route and is available from your ticket once the trip has started.",
+        answer:
+          "Yes, live tracking covers the full route and is available from your ticket once the trip has started.",
       },
     ],
   },
 ];
 
+export const ugandaDestinations = [
+  "Arua", "Koboko", "Yumbe", "Paidha", "Jinja", "Mbarara", "Gulu", "Mbale",
+  "Soroti", "Hoima", "Fort Portal", "Masaka", "Lira", "Kabale", "Kasese",
+  "Bushenyi", "Ntungamo", "Rukungiri", "Kisoro", "Kanungu", "Ibanda", "Kiruhura",
+  "Isingiro", "Sheema", "Rubirizi", "Buhweju", "Mitooma", "Kazo", "Rwampara",
+  "Kamwenge", "Kyegegwa", "Kyenjojo", "Ntoroko", "Bundibugyo", "Mubende",
+  "Mityana", "Mukono", "Wakiso", "Luwero", "Masindi", "Buliisa", "Kiryandongo",
+  "Nebbi", "Zombo", "Pakwach", "Adjumani", "Moyo", "Obongi", "Maracha", "Terego",
+  "Kitgum", "Pader", "Lamwo", "Amuru", "Nwoya", "Omoro", "Agago", "Apac",
+  "Dokolo", "Kole", "Oyam", "Kwania", "Alebtong", "Otuke", "Kaberamaido",
+  "Amolatar", "Kumi", "Ngora", "Serere", "Katakwi", "Amuria", "Bukedea",
+  "Bududa", "Manafwa", "Tororo", "Busia", "Pallisa", "Kibuku", "Budaka",
+  "Butaleja", "Iganga", "Kamuli", "Mayuge", "Bugiri", "Namayingo", "Kaliro",
+  "Buyende", "Luuka", "Namutumba", "Kayunga", "Nakasongola", "Rakai", "Kyotera",
+  "Kalangala", "Sembabule", "Lyantonde", "Mpigi", "Buikwe", "Moroto", "Kotido",
+  "Abim", "Kaabong", "Napak", "Nakapiripirit", "Amudat", "Kapchorwa", "Kween",
+];
+
+const coreDestinations = new Set(routes.map((route) => route.to));
+const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+const nationalRoutes: RouteRecord[] = ugandaDestinations
+  .filter((destination) => !coreDestinations.has(destination))
+  .map((destination, index) => {
+    const durationMinutes = 150 + (index % 11) * 35;
+    const distanceKm = 110 + (index % 13) * 38;
+    const classicFareUGX = Math.ceil((18000 + distanceKm * 82) / 5000) * 5000;
+    const departuresPerDay = 1 + (index % 4);
+    const slug = `kampala-${slugify(destination)}`;
+    const times = ["06:30", "09:00", "14:30", "19:00"].slice(0, departuresPerDay);
+    return {
+      slug,
+      from: "Kampala",
+      to: destination,
+      fromTerminal: "Kampala Central Coach Terminal",
+      toTerminal: `${destination} Main Coach Park`,
+      distanceKm,
+      durationLabel: minutesToLabel(durationMinutes),
+      durationMinutes,
+      classicFareUGX,
+      premiumFareUGX: classicFareUGX + 15000,
+      departuresPerDay,
+      onTimePerformance: 86 + (index % 11),
+      rating: 4.1 + (index % 8) / 10,
+      summary: `Daily smart-coach connections from Kampala to ${destination}, with digital tickets, seat selection and journey tracking.`,
+      heroNote: `A connected domestic service linking Kampala with ${destination}.`,
+      stops: [
+        { id: "kampala", name: "Kampala", offsetMinutes: 0, kind: "origin" as const },
+        { id: `${slug}-mid`, name: "Scheduled comfort stop", offsetMinutes: Math.round(durationMinutes * .52), kind: "waypoint" as const },
+        { id: slugify(destination), name: destination, offsetMinutes: durationMinutes, kind: "destination" as const },
+      ],
+      departures: times.map((time, departureIndex) => ({
+        id: `${slug}-${time.replace(":", "")}`,
+        time,
+        busClass: departureIndex % 2 ? "Premium" as const : "Classic" as const,
+        busPlate: `UB${String.fromCharCode(75 + index % 10)} ${String(120 + index * 7 + departureIndex).slice(-3)}${String.fromCharCode(65 + index % 26)}`,
+        totalSeats: 60,
+        availableSeats: 12 + ((index * 9 + departureIndex * 7) % 42),
+      })),
+      safetyNotes: [
+        "The assigned coach shares live trip progress and scheduled stop information throughout the journey.",
+        "Passengers can submit a confidential, location-aware safety report from their digital ticket.",
+      ],
+      faqs: [
+        { question: `Where do I board for ${destination}?`, answer: `Board at Kampala Central Coach Terminal and arrive at least 30 minutes before departure.` },
+        { question: "Can I choose my seat?", answer: "Yes. Select any available seat using the interactive coach view before entering passenger details." },
+        { question: "Can I follow the journey?", answer: "Yes. Live journey and ticket status are available from your booking account." },
+      ],
+    };
+  });
+
+const allRoutes = [...routes, ...nationalRoutes];
+
 export function getAllRoutes(): RouteRecord[] {
-  return routes;
+  return allRoutes;
 }
 
 export function getRouteBySlug(slug: string): RouteRecord | undefined {
-  return routes.find((route) => route.slug === slug);
+  return allRoutes.find((route) => route.slug === slug);
 }
 
 export function getRelatedRoutes(slug: string, limit = 3): RouteRecord[] {
-  return routes.filter((route) => route.slug !== slug).slice(0, limit);
+  return allRoutes.filter((route) => route.slug !== slug).slice(0, limit);
 }
 
 export function getCorridorStats() {
-  const totalDepartures = routes.reduce((sum, r) => sum + r.departuresPerDay, 0);
+  const totalDepartures = allRoutes.reduce(
+    (sum, r) => sum + r.departuresPerDay,
+    0,
+  );
   const avgOnTime = Math.round(
-    routes.reduce((sum, r) => sum + r.onTimePerformance, 0) / routes.length,
+    allRoutes.reduce((sum, r) => sum + r.onTimePerformance, 0) / allRoutes.length,
   );
   const avgRating = (
-    routes.reduce((sum, r) => sum + r.rating, 0) / routes.length
+    allRoutes.reduce((sum, r) => sum + r.rating, 0) / allRoutes.length
   ).toFixed(1);
-  const destinations = new Set(routes.map((r) => r.to)).size;
+  const destinations = new Set(allRoutes.map((r) => r.to)).size;
   return { totalDepartures, avgOnTime, avgRating, destinations };
 }
 

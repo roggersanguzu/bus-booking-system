@@ -7,6 +7,7 @@ import "./admin-enhancements.css";
 import "./dashboard-dark.css";
 import "./dashboard-mobile.css";
 import "./coach-dashboard-theme.css";
+import "./dashboard-live.css";
 export default async function ProtectedDashboardLayout({
   children,
 }: {
