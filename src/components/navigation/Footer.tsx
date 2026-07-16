@@ -10,7 +10,7 @@ export function Footer() {
               <BusFront size={20} />
             </span>
             <span>
-              BUS BOOKING<small>SMART TRAVEL APP</small>
+              BUS BOOKING<small>APP</small>
             </span>
           </div>
           <p>
@@ -20,7 +20,7 @@ export function Footer() {
         </div>
         <div>
           <h3>Book &amp; travel</h3>
-          <Link href="/routes">Routes &amp; schedules</Link>
+          <Link href="/routes">Schedules</Link>
           <Link href="/track-booking">Track a booking</Link>
           <Link href="/verify-ticket">Verify an e-ticket</Link>
         </div>

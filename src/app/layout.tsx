@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "./tracking-code-ui.css";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 
 const display = Space_Grotesk({

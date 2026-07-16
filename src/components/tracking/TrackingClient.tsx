@@ -15,6 +15,7 @@ import {
 import type { RouteRecord } from "@/types/route";
 import type { BookingTrip } from "@/types/booking";
 import type { TrackingSnapshot } from "@/services/tracking.service";
+import { googleMapsEmbedUrl, googleMapsOpenUrl } from "@/lib/google-maps";
 
 const statusLabels = {
   scheduled: "Scheduled",
@@ -27,19 +28,22 @@ export function TrackingClient({
   trip,
   route,
   bookingReference,
+  trackingCode,
 }: {
   trip: BookingTrip;
   route: RouteRecord;
   bookingReference?: string;
+  trackingCode?: string;
 }) {
   const [snapshot, setSnapshot] = useState<TrackingSnapshot | null>(null);
   const [error, setError] = useState("");
   useEffect(() => {
     let active = true;
+    const endpoint = trackingCode
+      ? `/api/tracking/${encodeURIComponent(trackingCode)}?date=${trip.travelDate}`
+      : `/api/tracking/${encodeURIComponent(trip.busPlate)}?date=${trip.travelDate}&scheduleId=${encodeURIComponent(trip.scheduleId)}`;
     const update = () =>
-      fetch(
-        `/api/tracking/${encodeURIComponent(trip.busPlate)}?date=${trip.travelDate}&scheduleId=${encodeURIComponent(trip.scheduleId)}`,
-      )
+      fetch(endpoint)
         .then((r) => r.json())
         .then((data) => {
           if (active) {
@@ -56,8 +60,11 @@ export function TrackingClient({
       active = false;
       clearInterval(timer);
     };
-  }, [trip.busPlate, trip.travelDate, trip.scheduleId]);
+  }, [trackingCode, trip.busPlate, trip.travelDate, trip.scheduleId]);
   const progress = snapshot?.progress || 0;
+  const googleMapUrl = snapshot?.source === "gps"
+    ? googleMapsEmbedUrl(snapshot.latitude, snapshot.longitude)
+    : null;
   const markerPosition =
     snapshot?.source === "gps"
       ? {
@@ -80,6 +87,7 @@ export function TrackingClient({
               {trip.busPlate} · {trip.busClass} coach · Departure{" "}
               {trip.departureTime}
             </p>
+            {trackingCode && <div className="family-tracking-code"><small>FAMILY TRACKING CODE</small><strong>{trackingCode}</strong><span>Live while the driver is connected</span></div>}
           </div>
           <div className="tracking-status">
             <small>TRIP STATUS</small>
@@ -97,9 +105,10 @@ export function TrackingClient({
         <div className="tracking-layout">
           <section className="live-map-card">
             <div
-              className="map-grid"
+              className={`map-grid ${googleMapUrl ? "has-google-map" : ""}`}
               aria-label={`Coach location latitude ${snapshot?.latitude.toFixed(4)}, longitude ${snapshot?.longitude.toFixed(4)}`}
             >
+              {googleMapUrl && <iframe className="connected-google-map" title={`Live Google Map for coach ${trip.busPlate}`} src={googleMapUrl} loading="eager" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />}
               <div className="map-road road-one" />
               <div className="map-road road-two" />
               <span className="map-city kampala">{route.from}</span>
@@ -117,6 +126,7 @@ export function TrackingClient({
                   ? `${snapshot.latitude.toFixed(5)}, ${snapshot.longitude.toFixed(5)}`
                   : "Locating coach..."}
               </div>
+              {snapshot?.source === "gps" && <a className="open-google-map" href={googleMapsOpenUrl(snapshot.latitude, snapshot.longitude)} target="_blank" rel="noreferrer">Open in Google Maps</a>}
             </div>
             <div className="telemetry">
               <div>

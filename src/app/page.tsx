@@ -14,11 +14,13 @@ import {
 import { SiteShell } from "@/components/layouts/SiteShell";
 import { Reveal } from "@/components/home/Reveal";
 import { JourneySearchForm } from "@/components/home/JourneySearchForm";
+import { LiveTrackingCodeForm } from "@/components/home/LiveTrackingCodeForm";
 import { AdvancedBusScene } from "@/components/home/AdvancedBusScene";
 import { AnimatedHeroHeadline } from "@/components/home/AnimatedHeroHeadline";
 import { formatUGX, getAllRoutes } from "@/lib/data/routes";
 import "./(public)/search/search.css";
 import "./landing-cards.css";
+import "./live-tracking-code.css";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
@@ -43,9 +45,7 @@ export default async function Home() {
               <a href="#book" className="button primary">
                 Find your next trip <ArrowRight size={18} />
               </a>
-              <Link href="/track-booking" className="button secondary">
-                Track a booking
-              </Link>
+              <a href="#track-live" className="button secondary">Track a live bus</a>
             </div>
             <div className="trust-row">
               <span>
@@ -95,6 +95,8 @@ export default async function Home() {
           </Link>
         </div>
       </section>
+
+      <LiveTrackingCodeForm />
 
       <section id="book" className="search-section">
         <div className="container">

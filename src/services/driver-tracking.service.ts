@@ -1,10 +1,27 @@
 import { connectDatabase } from "@/lib/mongodb";
+import "@/models/Bus";
 import { Driver } from "@/models/Driver";
 import { DriverTrackingSession } from "@/models/DriverTrackingSession";
+import "@/models/Route";
 import { Schedule } from "@/models/Schedule";
+import "@/models/Station";
 import { User } from "@/models/User";
+import { ensureSessionTrackingCode } from "@/services/tracking-code.service";
 
 type SessionUser = { id: string; email?: string | null; role: string };
+type PopulatedSchedule = {
+  _id: unknown;
+  externalId: string;
+  departureTime: string;
+  direction: string;
+  status: string;
+  driver?: unknown;
+  coDriver?: unknown;
+  bus?: { registrationNumber: string; fleetNumber: string; busClass: string };
+  route?: { name: string; origin?: { city: string }; destination?: { city: string } };
+};
+
+const trackableStatuses = ["scheduled", "boarding", "departed"];
 
 export async function getDriverIdentity(user: SessionUser) {
   if (user.role !== "driver") throw new Error("DRIVER_ROLE_REQUIRED");
@@ -35,29 +52,39 @@ export async function getDriverIdentity(user: SessionUser) {
 
 export async function getDriverAssignments(user: SessionUser) {
   const driver = await getDriverIdentity(user);
+  const now = new Date();
+  const start = new Date(now); start.setHours(0, 0, 0, 0);
+  const end = new Date(now); end.setHours(23, 59, 59, 999);
   const schedules = await Schedule.find({
-    $or: [{ driver: driver._id }, { coDriver: driver._id }],
-    status: { $in: ["scheduled", "boarding", "departed"] },
+    status: { $in: trackableStatuses },
+    effectiveFrom: { $lte: end },
+    $and: [
+      { $or: [{ effectiveTo: { $exists: false } }, { effectiveTo: null }, { effectiveTo: { $gte: start } }] },
+      { $or: [{ daysOfWeek: now.getDay() }, { daysOfWeek: { $size: 0 } }] },
+      { $or: [{ driver: driver._id }, { coDriver: driver._id }, { driver: null }, { driver: { $exists: false } }] },
+    ],
   })
     .populate({ path: "route", populate: { path: "origin destination" } })
-    .populate("bus")
+    .populate({ path: "bus", match: { status: "active" } })
     .sort({ departureTime: 1 })
     .lean();
-  const activeSessions = await DriverTrackingSession.find({ driver: driver._id, status: "active" }).lean();
+  const activeSessionRows = await DriverTrackingSession.find({ driver: driver._id, status: "active" }).lean();
+  const activeSessions = await Promise.all(activeSessionRows.map(async (item) => ({
+    ...item,
+    trackingCode: await ensureSessionTrackingCode(item),
+  })));
   const sessionBySchedule = new Map(activeSessions.map((item) => [String(item.schedule), item]));
 
   return {
     driver: { id: String(driver._id), name: `${driver.firstName} ${driver.lastName}`, employeeId: driver.employeeId },
-    assignments: schedules.flatMap((item) => {
-      const schedule = item as unknown as {
-        _id: unknown; externalId: string; departureTime: string; direction: string; status: string;
-        driver?: unknown; coDriver?: unknown;
-        bus?: { registrationNumber: string; fleetNumber: string; busClass: string };
-        route?: { name: string; origin?: { city: string }; destination?: { city: string } };
-      };
+    assignments: schedules.flatMap((raw) => {
+      const schedule = raw as unknown as PopulatedSchedule;
       if (!schedule.bus || !schedule.route) return [];
       const reverse = schedule.direction === "return";
       const sharing = sessionBySchedule.get(String(schedule._id));
+      const isPrimary = String(schedule.driver || "") === String(driver._id);
+      const isCoDriver = String(schedule.coDriver || "") === String(driver._id);
+      const claimable = !schedule.driver && !isCoDriver;
       return [{
         id: String(schedule._id), externalId: schedule.externalId,
         route: schedule.route.name,
@@ -66,17 +93,30 @@ export async function getDriverAssignments(user: SessionUser) {
         departureTime: schedule.departureTime, status: schedule.status,
         busPlate: schedule.bus.registrationNumber, fleetNumber: schedule.bus.fleetNumber,
         busClass: schedule.bus.busClass,
-        assignmentRole: String(schedule.driver) === String(driver._id) ? "Primary driver" : "Co-driver",
-        sharing: sharing ? { id: String(sharing._id), lastPingAt: sharing.lastPingAt?.toISOString() || null } : null,
+        assignmentRole: isPrimary ? "Primary driver" : isCoDriver ? "Co-driver" : "Available coach",
+        claimable,
+        sharing: sharing ? { id: String(sharing._id), trackingCode: sharing.trackingCode, lastPingAt: sharing.lastPingAt?.toISOString() || null } : null,
       }];
     }),
   };
 }
 
-export async function getAssignedSchedule(user: SessionUser, scheduleId: string) {
+export async function getAssignedSchedule(user: SessionUser, scheduleId: string, claimUnassigned = false) {
   const driver = await getDriverIdentity(user);
-  const query = /^[a-f\d]{24}$/i.test(scheduleId) ? { _id: scheduleId } : { externalId: scheduleId.toLowerCase() };
-  const schedule = await Schedule.findOne({ ...query, $or: [{ driver: driver._id }, { coDriver: driver._id }], status: { $in: ["scheduled", "boarding", "departed"] } }).populate("bus");
+  const identity = /^[a-f\d]{24}$/i.test(scheduleId) ? { _id: scheduleId } : { externalId: scheduleId.toLowerCase() };
+  let schedule = await Schedule.findOne({
+    ...identity,
+    $or: [{ driver: driver._id }, { coDriver: driver._id }],
+    status: { $in: trackableStatuses },
+  }).populate("bus");
+
+  if (!schedule && claimUnassigned) {
+    schedule = await Schedule.findOneAndUpdate(
+      { ...identity, driver: null, status: { $in: trackableStatuses } },
+      { $set: { driver: driver._id } },
+      { returnDocument: "after", runValidators: true },
+    ).populate("bus");
+  }
   if (!schedule || !schedule.bus) throw new Error("ASSIGNMENT_NOT_FOUND");
   return { driver, schedule, bus: schedule.bus as unknown as { _id: unknown; registrationNumber: string } };
 }

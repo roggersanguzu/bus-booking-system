@@ -8,11 +8,11 @@ import { ThemeToggle } from "./ThemeToggle";
 import { AccessibilityMenu } from "./AccessibilityMenu";
 
 const links = [
-  { href: "/#book", label: "Book Seats" },
-  { href: "/routes", label: "Routes & Schedules" },
-  { href: "/track-booking", label: "Track Booking" },
-  { href: "/safety", label: "Safety Centre" },
   { href: "/about", label: "About" },
+  { href: "/#book", label: "Book" },
+  { href: "/routes", label: "Schedules" },
+  { href: "/track-booking", label: "Track" },
+  { href: "/safety", label: "Safety" },
 ];
 
 export function Navbar() {
@@ -34,7 +34,7 @@ export function Navbar() {
             <BusFront size={22} />
           </span>
           <span>
-            BUS BOOKING<small>SMART TRAVEL APP</small>
+            BUS BOOKING<small>APP</small>
           </span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">

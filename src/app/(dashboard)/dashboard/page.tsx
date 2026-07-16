@@ -26,15 +26,17 @@ export default async function DashboardPage() {
   if (session?.user.role === "driver") {
     const data = await getDriverAssignments(session.user).catch(() => null);
     const assignments = data?.assignments || [];
+    const assigned = assignments.filter((item) => !item.claimable);
+    const available = assignments.filter((item) => item.claimable);
     return <>
       <div className="dash-page-head"><div><span>DRIVER JOURNEY CONTROL</span><h1>Welcome, {data?.driver.name || session.user.name || "Driver"}</h1><p>Your assigned coaches, departure readiness and phone GPS connection in one place.</p></div><Link className="button primary" href="/driver-tracking"><Smartphone/> Open phone tracker</Link></div>
       <div className="dash-stats driver-overview-stats">
-        <StatsCard label="Assigned departures" value={assignments.length} detail={assignments.length ? "Ready for driver confirmation" : "Operations must assign a schedule"} icon={CalendarDays} tone={assignments.length ? "green" : "alert"}/>
-        <StatsCard label="Assigned coaches" value={new Set(assignments.map((item) => item.busPlate)).size} detail="Coaches connected to your profile" icon={BusFront} tone="gold"/>
-        <StatsCard label="GPS status" value={assignments.some((item) => item.sharing) ? "Sharing" : "Offline"} detail="Controlled from this phone" icon={LocateFixed} tone={assignments.some((item) => item.sharing) ? "green" : "river"}/>
+        <StatsCard label="Assigned departures" value={assigned.length} detail={assigned.length ? "Ready for phone connection" : "Select an available coach below"} icon={CalendarDays} tone={assigned.length ? "green" : "gold"}/>
+        <StatsCard label="Available coaches" value={available.length} detail="Unassigned departures you can claim" icon={BusFront} tone="gold"/>
+        <StatsCard label="GPS status" value={assigned.some((item) => item.sharing) ? "Sharing" : "Offline"} detail="Controlled from this phone" icon={LocateFixed} tone={assigned.some((item) => item.sharing) ? "green" : "river"}/>
         <StatsCard label="Driver profile" value={data ? "Linked" : "Needs link"} detail={data?.driver.employeeId || "Ask an administrator to link it"} icon={Route} tone={data ? "green" : "alert"}/>
       </div>
-      {!assignments.length && <div className="driver-assignment-warning"><ShieldAlert/><span><b>No departure is assigned to this driver yet</b><small>Operations must open Schedules, edit a departure, and select this driver as Primary driver or Co-driver. Phone tracking cannot start before that authorization exists.</small></span></div>}
+      {!assigned.length && available.length > 0 && <div className="driver-assignment-warning"><ShieldAlert/><span><b>No departure is assigned yet</b><small>Select an available coach below. The system will claim it for your driver profile when you connect this phone.</small></span></div>}
       <DriverLocationShare/>
     </>;
   }

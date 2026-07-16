@@ -1,7 +1,9 @@
 import {connectDatabase} from "@/lib/mongodb";
 import {findTrip,listTrips as listFallbackTrips} from "@/lib/booking/catalog";
+import "@/models/Bus";
 import {Route} from "@/models/Route";
 import {Schedule} from "@/models/Schedule";
+import "@/models/Station";
 import type {BookingTrip} from "@/types/booking";
 type StationView={name:string;city:string};
 type RouteView={_id:unknown;slug:string;durationMinutes:number;classicFareUGX:number;premiumFareUGX:number;origin:StationView;destination:StationView};

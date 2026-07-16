@@ -3,6 +3,7 @@ import { z } from "zod";
 export const trackingSessionSchema = z.object({
   scheduleId: z.string().trim().min(3).max(80),
   deviceLabel: z.string().trim().max(180).optional(),
+  claimUnassigned: z.boolean().default(false),
 });
 
 export const driverLocationSchema = z.object({
