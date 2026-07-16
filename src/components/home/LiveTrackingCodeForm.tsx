@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { BusFront, LoaderCircle, Radio, Search, ShieldCheck } from "lucide-react";
 
 export function LiveTrackingCodeForm() {
@@ -34,6 +35,7 @@ export function LiveTrackingCodeForm() {
         <h2 id="landing-live-title">See their coach moving live.</h2>
         <p>Ask the driver or passenger for the family tracking code generated when the driver connects their phone.</p>
         <div><ShieldCheck /> No account or booking details required</div>
+        <Link className="view-live-buses-link" href="/live-buses">View all buses in transit →</Link>
       </div>
       <form className="landing-code-form" onSubmit={submit}>
         <label htmlFor="family-tracking-code"><BusFront /><span><small>ENTER TRACKING CODE</small><input id="family-tracking-code" value={code} onChange={(event) => { setCode(event.target.value.toUpperCase()); setError(""); }} placeholder="NSC-XXXX-XXXX" autoCapitalize="characters" autoComplete="off" spellCheck={false} maxLength={20} required/></span></label>

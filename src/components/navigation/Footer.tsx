@@ -28,7 +28,7 @@ export function Footer() {
           <h3>Support &amp; safety</h3>
           <Link href="/safety/report">Report a concern</Link>
           <Link href="/safety">Our safety promise</Link>
-          <Link href="/track-booking">Live trip tracking</Link>
+          <Link href="/live-buses">Buses in transit</Link>
         </div>
         <div>
           <h3>Contact</h3>

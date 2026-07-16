@@ -11,7 +11,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const decoded = decodeURIComponent(busId);
   const codeSession = await findActiveTrackingSession(decoded);
   const requestedSchedule = codeSession?.scheduleExternalId || request.nextUrl.searchParams.get("scheduleId");
-  const travelDate = request.nextUrl.searchParams.get("date") || ugandaDate();
+  const travelDate = codeSession?.travelDate || request.nextUrl.searchParams.get("date") || ugandaDate();
   const departure = getAllRoutes().flatMap((route) => route.departures).find((item) =>
     item.busPlate.toUpperCase() === decoded.toUpperCase() || item.id === decoded || `rev-${item.id}` === requestedSchedule,
   );

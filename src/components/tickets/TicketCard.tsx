@@ -46,6 +46,7 @@ export function TicketCard({
             </div>
           </div>
           <div className="full-ticket-grid">
+            {booking.trackingCode && <div className="ticket-live-code"><MapPin/><span><small>LIVE TRACKING CODE</small><strong>{booking.trackingCode}</strong></span></div>}
             <div>
               <CalendarDays />
               <span>

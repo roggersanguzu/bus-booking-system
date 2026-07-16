@@ -38,6 +38,7 @@ export type PublicBooking = {
   total: number;
   expiresAt: string;
   ticketId?: string;
+  trackingCode?: string;
 };
 
 export type PublicTicket = {

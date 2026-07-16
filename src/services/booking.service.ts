@@ -8,6 +8,7 @@ import { canUseDevelopmentStore, createDevBooking, findDevBooking, unavailableDe
 import type { PublicBooking } from "@/types/booking";
 import type { z } from "zod";
 import type { createBookingSchema } from "@/validations/booking";
+import { findActiveTrackingForTrip } from "@/services/tracking-code.service";
 
 type CreateInput = z.infer<typeof createBookingSchema>;
 export type StoredBooking = Omit<PublicBooking,"id"|"expiresAt"|"ticketId">&{_id:unknown;expiresAt:string|Date;ticketId?:unknown};
@@ -31,6 +32,19 @@ export function serializeBooking(document: StoredBooking): PublicBooking {
     expiresAt: new Date(document.expiresAt).toISOString(),
     ticketId: document.ticketId ? String(document.ticketId) : undefined,
   };
+}
+
+export async function attachLiveTrackingCode(booking: PublicBooking): Promise<PublicBooking> {
+  try {
+    const live = await findActiveTrackingForTrip(
+      booking.trip.scheduleId,
+      booking.trip.busPlate,
+      booking.trip.travelDate,
+    );
+    return live ? { ...booking, trackingCode: live.trackingCode } : booking;
+  } catch {
+    return booking;
+  }
 }
 
 export async function createBooking(input: CreateInput): Promise<PublicBooking> {
@@ -78,7 +92,7 @@ export async function createBooking(input: CreateInput): Promise<PublicBooking> 
   try {
     const created = await Booking.create({ reference: bookingReference, trip, seats: input.seats, passengers: input.passengers, subtotal, serviceFee: SERVICE_FEE, total: subtotal + SERVICE_FEE, expiresAt });
     await SeatHold.updateMany({ bookingReference }, { booking: created._id });
-    return serializeBooking(created.toObject() as unknown as StoredBooking);
+    return attachLiveTrackingCode(serializeBooking(created.toObject() as unknown as StoredBooking));
   } catch (error) {
     await SeatHold.deleteMany({ bookingReference });
     throw error;
@@ -90,7 +104,7 @@ export async function getBooking(identifier: string): Promise<PublicBooking | nu
   catch (error) { if (!canUseDevelopmentStore()) throw error; warnDevelopmentStore(error); return findDevBooking(identifier); }
   const query = /^[a-f\d]{24}$/i.test(identifier) ? { _id: identifier } : { reference: identifier.toUpperCase() };
   const found = await Booking.findOne(query).lean();
-  return found ? serializeBooking(found as unknown as StoredBooking) : null;
+  return found ? attachLiveTrackingCode(serializeBooking(found as unknown as StoredBooking)) : null;
 }
 
 export async function getUnavailableSeats(scheduleId: string, travelDate: string): Promise<string[]> {

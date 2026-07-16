@@ -11,7 +11,7 @@ const links = [
   { href: "/about", label: "About" },
   { href: "/#book", label: "Book" },
   { href: "/routes", label: "Schedules" },
-  { href: "/track-booking", label: "Track" },
+  { href: "/live-buses", label: "Track" },
   { href: "/safety", label: "Safety" },
 ];
 

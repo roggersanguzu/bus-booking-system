@@ -110,6 +110,7 @@ export function SuccessClient({ reference }: { reference: string }) {
             <small>SCAN TO VERIFY</small>
           </div>
         </div>
+        {booking.trackingCode && <div className="booking-live-code"><MapPin/><span><small>LIVE COACH TRACKING CODE</small><strong>{booking.trackingCode}</strong><em>This code is attached to coach {booking.trip.busPlate}</em></span><Link href={`/tracking/${encodeURIComponent(booking.trackingCode)}`}>Track live</Link></div>}
         <div className="success-actions">
           <button className="button secondary" onClick={() => window.print()}>
             <Printer size={16} /> Print ticket
@@ -133,7 +134,7 @@ export function SuccessClient({ reference }: { reference: string }) {
           )}
           <Link
             className="button primary"
-            href={`/tracking/${booking.trip.busPlate}?booking=${booking.reference}`}
+            href={booking.trackingCode ? `/tracking/${encodeURIComponent(booking.trackingCode)}` : `/tracking/${booking.trip.busPlate}?booking=${booking.reference}`}
           >
             <MapPin size={16} /> Track coach
           </Link>

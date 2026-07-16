@@ -1,7 +1,7 @@
 import QRCode from "qrcode";
 import { connectDatabase } from "@/lib/mongodb";
 import { Ticket } from "@/models/Ticket";
-import { serializeBooking, type StoredBooking } from "@/services/booking.service";
+import { attachLiveTrackingCode, serializeBooking, type StoredBooking } from "@/services/booking.service";
 import type { PublicTicket } from "@/types/booking";
 import { canUseDevelopmentStore, findDevTicket, warnDevelopmentStore } from "@/lib/dev-store";
 
@@ -24,7 +24,9 @@ export async function getTicket(identifier: string): Promise<PublicTicket | null
     ? { _id: identifier }
     : { $or: [{ ticketNumber: identifier.toUpperCase() }, { verificationCode: identifier }] };
   const ticket = await Ticket.findOne(query).populate("booking").lean();
-  return ticket ? serializeTicket(ticket as unknown as StoredTicket) : null;
+  if (!ticket) return null;
+  const serialized = serializeTicket(ticket as unknown as StoredTicket);
+  return { ...serialized, booking: await attachLiveTrackingCode(serialized.booking) };
 }
 
 export async function verifyTicket(code: string): Promise<PublicTicket | null> {

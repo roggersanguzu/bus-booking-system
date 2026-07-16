@@ -1,6 +1,7 @@
 import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { authOptions } from "@/config/auth";
+import { ugandaDate } from "@/lib/date";
 import { DriverTrackingSession } from "@/models/DriverTrackingSession";
 import { getAssignedSchedule, getDriverAssignments, getDriverIdentity } from "@/services/driver-tracking.service";
 import { generateTrackingCode } from "@/services/tracking-code.service";
@@ -34,12 +35,13 @@ export async function POST(request: NextRequest) {
     const { driver, schedule, bus } = await getAssignedSchedule(session.user, parsed.data.scheduleId, parsed.data.claimUnassigned);
     const now = new Date();
     const trackingCode = await generateTrackingCode();
-    await DriverTrackingSession.updateMany({ driver: driver._id, status: "active" }, { status: "stopped", stoppedAt: now });
+    await DriverTrackingSession.updateMany({ status: "active", $or: [{ driver: driver._id }, { schedule: schedule._id }] }, { status: "stopped", stoppedAt: now });
     const sharing = await DriverTrackingSession.create({
       driver: driver._id,
       user: session.user.id,
       schedule: schedule._id,
       scheduleExternalId: schedule.externalId,
+      travelDate: ugandaDate(),
       bus: bus._id,
       busPlate: bus.registrationNumber,
       trackingCode,

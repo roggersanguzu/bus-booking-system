@@ -1,9 +1,22 @@
 import { randomInt } from "node:crypto";
 import { connectDatabase } from "@/lib/mongodb";
+import { ugandaDate } from "@/lib/date";
 import { DriverTrackingSession } from "@/models/DriverTrackingSession";
 
 const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const codePattern = /^NSC-[A-Z2-9]{4}-[A-Z2-9]{4}$/;
+
+function liveSessionFilter() {
+  const liveCutoff = new Date(Date.now() - 30 * 60_000);
+  const connectionGrace = new Date(Date.now() - 5 * 60_000);
+  return {
+    status: "active",
+    $or: [
+      { lastPingAt: { $gte: liveCutoff } },
+      { lastPingAt: null, startedAt: { $gte: connectionGrace } },
+    ],
+  };
+}
 
 export function normalizeTrackingCode(value: string) {
   const compact = value.toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -50,14 +63,19 @@ export async function findActiveTrackingSession(value: string) {
   const trackingCode = normalizeTrackingCode(value);
   if (!codePattern.test(trackingCode)) return null;
   await connectDatabase();
-  const liveCutoff = new Date(Date.now() - 30 * 60_000);
-  const connectionGrace = new Date(Date.now() - 5 * 60_000);
   return DriverTrackingSession.findOne({
     trackingCode,
-    status: "active",
-    $or: [
-      { lastPingAt: { $gte: liveCutoff } },
-      { lastPingAt: null, startedAt: { $gte: connectionGrace } },
-    ],
+    ...liveSessionFilter(),
   }).lean();
+}
+
+export async function findActiveTrackingForTrip(scheduleId: string, busPlate: string, travelDate: string) {
+  await connectDatabase();
+  const session = await DriverTrackingSession.findOne({
+    scheduleExternalId: scheduleId.toLowerCase(),
+    busPlate: busPlate.toUpperCase(),
+    ...liveSessionFilter(),
+  }).sort({ lastPingAt: -1, startedAt: -1 }).lean();
+  if (!session || (session.travelDate || ugandaDate()) !== travelDate) return null;
+  return { trackingCode: await ensureSessionTrackingCode(session) };
 }

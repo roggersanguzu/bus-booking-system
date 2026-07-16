@@ -19,7 +19,7 @@ export default async function TrackingPage({ params, searchParams }: {
     query.booking ? getBooking(query.booking).catch(() => null) : null,
     findActiveTrackingSession(decoded),
   ]);
-  const travelDate = query.date || ugandaDate();
+  const travelDate = codeSession?.travelDate || query.date || ugandaDate();
   let trip = booking?.trip || null;
   if (!trip && codeSession) trip = await findTrackableTrip(codeSession.scheduleExternalId, travelDate);
   if (!trip && query.scheduleId) trip = await findTrackableTrip(query.scheduleId, travelDate);
