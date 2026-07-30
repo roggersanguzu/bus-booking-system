@@ -19,6 +19,7 @@ import { JourneySearchForm } from "@/components/home/JourneySearchForm";
 import { LiveTrackingCodeForm } from "@/components/home/LiveTrackingCodeForm";
 import { AdvancedBusScene } from "@/components/home/AdvancedBusScene";
 import { AnimatedHeroHeadline } from "@/components/home/AnimatedHeroHeadline";
+import { HeroRouteSignature } from "@/components/home/HeroRouteSignature";
 import { formatUGX, getAllRoutes } from "@/lib/data/routes";
 import "./(public)/search/search.css";
 import "./landing-cards.css";
@@ -41,6 +42,7 @@ export default async function Home() {
               <b>256 / LIVE</b>
             </div>
             <AnimatedHeroHeadline />
+            <HeroRouteSignature />
             <p>
               One calm place to compare departures, reserve the seat you want,
               pay securely and follow your coach from terminal to destination.
