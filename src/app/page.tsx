@@ -38,14 +38,14 @@ export default async function Home() {
           <div className="hero-copy">
             <div className="eyebrow hero-network-label">
               <span className="live-dot" />
-              <span>UGANDA&apos;S INTERCITY TRAVEL NETWORK</span>
-              <b>256 / LIVE</b>
+              <span>COACHES ACROSS UGANDA</span>
+              <b>ROUTES UPDATED LIVE</b>
             </div>
             <AnimatedHeroHeadline />
             <HeroRouteSignature />
             <p>
-              One calm place to compare departures, reserve the seat you want,
-              pay securely and follow your coach from terminal to destination.
+              Choose where you&apos;re going, pick a seat and pay by mobile
+              money. We&apos;ll keep you updated until you arrive.
             </p>
             <div className="hero-actions">
               <a href="#book" className="button primary">

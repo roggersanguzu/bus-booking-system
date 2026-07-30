@@ -1,9 +1,6 @@
 export function HeroRouteSignature() {
   return (
     <div className="hero-route-signature" aria-hidden="true">
-      <div className="route-vapour vapour-one">GO</div>
-      <div className="route-vapour vapour-two">EXPLORE</div>
-      <div className="route-vapour vapour-three">ARRIVE</div>
       <svg viewBox="0 0 560 88" role="presentation">
         <path
           className="signature-route-shadow"
@@ -23,7 +20,7 @@ export function HeroRouteSignature() {
         <i className="signature-wheel wheel-one" />
         <i className="signature-wheel wheel-two" />
       </div>
-      <span className="signature-caption">A journey drawn around you</span>
+      <span className="signature-caption">Kampala → Arua · Today</span>
     </div>
   );
 }
