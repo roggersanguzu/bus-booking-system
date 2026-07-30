@@ -1,18 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BusFront, Menu, ShieldAlert, X } from "lucide-react";
+import { ArrowRight, BusFront, ChevronDown, Menu, ShieldAlert, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 import { AccessibilityMenu } from "./AccessibilityMenu";
 
 const links = [
-  { href: "/about", label: "About" },
   { href: "/#book", label: "Book" },
   { href: "/routes", label: "Schedules" },
-  { href: "/live-buses", label: "Track" },
-  { href: "/safety", label: "Safety" },
+];
+const journeyLinks = [
+  { href: "/track-booking", label: "Track my booking", note: "Follow a trip with your reference" },
+  { href: "/live-buses", label: "Live buses", note: "See coaches currently in transit" },
+  { href: "/verify-ticket", label: "Verify ticket", note: "Check an e-ticket instantly" },
 ];
 
 export function Navbar() {
@@ -29,12 +31,12 @@ export function Navbar() {
     <header className="site-header">
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <div className="container nav-wrap">
-        <Link href="/" className="brand" aria-label="Bus Booking App home">
+        <Link href="/" className="brand" aria-label="Bus Booking home">
           <span className="brand-mark">
             <BusFront size={22} />
           </span>
           <span>
-            BUS BOOKING<small>APP</small>
+            BUS BOOKING<small>UGANDA · MOVE WELL</small>
           </span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -52,6 +54,18 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
+          <div className="nav-cluster">
+            <button type="button">My journey <ChevronDown size={14} /></button>
+            <div className="nav-popover">
+              {journeyLinks.map((link) => (
+                <Link href={link.href} key={link.href}>
+                  <span>{link.label}</span><small>{link.note}</small>
+                </Link>
+              ))}
+            </div>
+          </div>
+          <Link className={pathname.startsWith("/safety") ? "active" : ""} href="/safety">Safety</Link>
+          <Link className={pathname === "/about" ? "active" : ""} href="/about">About</Link>
         </nav>
         <div className="nav-actions">
           <Link href="/safety/report" className="safety-link">
@@ -61,7 +75,7 @@ export function Navbar() {
             Sign in
           </Link>
           <Link href="/#book" className="nav-book-button">
-            Find a coach <ArrowRight />
+            Book a trip <ArrowRight />
           </Link>
           <AccessibilityMenu />
           <ThemeToggle />
@@ -92,6 +106,17 @@ export function Navbar() {
               <span>0{index + 1}</span>
             </Link>
           ))}
+          {journeyLinks.map((link, index) => (
+            <Link
+              onClick={() => setOpen(false)}
+              key={link.href}
+              style={{ "--menu-index": index + links.length } as React.CSSProperties}
+              href={link.href}
+            >
+              {link.label}<span>0{index + links.length + 1}</span>
+            </Link>
+          ))}
+          <Link onClick={() => setOpen(false)} href="/about">About<span>06</span></Link>
           <Link
             onClick={() => setOpen(false)}
             style={{ "--menu-index": 6 } as React.CSSProperties}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Armchair,
   BusFront,
   CheckCircle2,
   Clock3,
@@ -8,8 +9,8 @@ import {
   MapPinned,
   Radio,
   ShieldCheck,
-  Sparkles,
-  Wifi,
+  Smartphone,
+  TicketCheck,
 } from "lucide-react";
 import { SiteShell } from "@/components/layouts/SiteShell";
 import { Reveal } from "@/components/home/Reveal";
@@ -24,7 +25,8 @@ import "./live-tracking-code.css";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const routes = getAllRoutes().slice(0, 52);
+  const allRoutes = getAllRoutes();
+  const routes = allRoutes.slice(0, 8);
   return (
     <SiteShell>
       <section className="hero">
@@ -33,17 +35,16 @@ export default async function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <div className="eyebrow">
-              <span className="live-dot" /> UGANDA&apos;S LIVE INTERCITY BOOKING
-              NETWORK
+              <span className="live-dot" /> UGANDA&apos;S INTERCITY TRAVEL NETWORK
             </div>
             <AnimatedHeroHeadline />
             <p>
-              From Kampala to 100+ destinations, compare live departures,
-              choose your exact seat and keep every kilometre in view.
+              One calm place to compare departures, reserve the seat you want,
+              pay securely and follow your coach from terminal to destination.
             </p>
             <div className="hero-actions">
               <a href="#book" className="button primary">
-                Find your next trip <ArrowRight size={18} />
+                Search departures <ArrowRight size={18} />
               </a>
               <a href="#track-live" className="button secondary">Track a live bus</a>
             </div>
@@ -58,7 +59,7 @@ export default async function Home() {
               </span>
               <span>
                 <CheckCircle2 size={15} />
-                Live coach tracking
+                No booking fees
               </span>
             </div>
           </div>
@@ -79,7 +80,7 @@ export default async function Home() {
             </span>
           </div>
           <div>
-            <strong>{getAllRoutes().reduce((sum, route) => sum + route.departuresPerDay, 0)}+</strong>
+            <strong>{allRoutes.reduce((sum, route) => sum + route.departuresPerDay, 0)}+</strong>
             <span>departures today</span>
           </div>
           <div>
@@ -96,15 +97,17 @@ export default async function Home() {
         </div>
       </section>
 
-      <LiveTrackingCodeForm />
-
       <section id="book" className="search-section">
         <div className="container">
+          <div className="search-intro">
+            <span>01 / PLAN YOUR JOURNEY</span>
+            <p>Real schedules. Clear fares. Your preferred seat.</p>
+          </div>
           <JourneySearchForm />
         </div>
       </section>
 
-      <section className="section">
+      <section className="section routes-showcase">
         <div className="container">
           <Reveal>
             <div className="section-heading">
@@ -114,7 +117,7 @@ export default async function Home() {
                 </span>
                 <h2>Uganda-wide departures.</h2>
                 <p>
-                  Search {getAllRoutes().length}+ connected destinations with transparent fares.
+                  Popular journeys, live seat counts and transparent fares.
                 </p>
               </div>
               <Link href="/routes" className="arrow-link">
@@ -172,6 +175,22 @@ export default async function Home() {
         </div>
       </section>
 
+      <section id="track-live" className="tracking-dock">
+        <div className="container tracking-dock-grid">
+          <div className="tracking-copy">
+            <span className="kicker"><Radio size={13} /> LIVE JOURNEY DESK</span>
+            <h2>Your journey doesn&apos;t disappear after checkout.</h2>
+            <p>Use your booking reference to see coach progress, departure updates and arrival information in one view.</p>
+            <div className="tracking-points">
+              <span><i>01</i> Live vehicle position</span>
+              <span><i>02</i> Delay and arrival updates</span>
+              <span><i>03</i> Shareable journey status</span>
+            </div>
+          </div>
+          <LiveTrackingCodeForm />
+        </div>
+      </section>
+
       <section className="journey-assurance">
         <div className="container assurance-grid">
           <div className="assurance-heading">
@@ -199,19 +218,19 @@ export default async function Home() {
           <div className="benefit-grid">
             {[
               {
-                icon: <Sparkles size={22} />,
-                title: "Premium comfort",
-                body: "Spacious seating, clean interiors and a calm journey from terminal to terminal.",
+                icon: <Armchair size={22} />,
+                title: "Choose your seat",
+                body: "See the coach layout and reserve exactly where you want to sit.",
               },
               {
-                icon: <Wifi size={22} />,
-                title: "Connected journey",
-                body: "Live updates, digital tickets and travel information available from your phone.",
+                icon: <Smartphone size={22} />,
+                title: "Mobile-first travel",
+                body: "Booking, payment, updates and trip details stay close at hand.",
               },
               {
-                icon: <ShieldCheck size={22} />,
-                title: "Safety first",
-                body: "Verified crews, accountable operations and passenger-powered reporting.",
+                icon: <TicketCheck size={22} />,
+                title: "Instant e-ticket",
+                body: "Receive a verifiable ticket as soon as your payment is confirmed.",
               },
               {
                 icon: <Clock3 size={22} />,
