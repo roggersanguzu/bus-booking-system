@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Smartphone,
   TicketCheck,
+  Navigation,
 } from "lucide-react";
 import { SiteShell } from "@/components/layouts/SiteShell";
 import { Reveal } from "@/components/home/Reveal";
@@ -34,8 +35,10 @@ export default async function Home() {
         <div className="hero-orb orb-two" aria-hidden="true" />
         <div className="container hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow">
-              <span className="live-dot" /> UGANDA&apos;S INTERCITY TRAVEL NETWORK
+            <div className="eyebrow hero-network-label">
+              <span className="live-dot" />
+              <span>UGANDA&apos;S INTERCITY TRAVEL NETWORK</span>
+              <b>256 / LIVE</b>
             </div>
             <AnimatedHeroHeadline />
             <p>
@@ -48,19 +51,22 @@ export default async function Home() {
               </a>
               <a href="#track-live" className="button secondary">Track a live bus</a>
             </div>
-            <div className="trust-row">
-              <span>
-                <CheckCircle2 size={15} />
-                Secure mobile money
-              </span>
-              <span>
-                <CheckCircle2 size={15} />
-                Instant e-ticket
-              </span>
-              <span>
-                <CheckCircle2 size={15} />
-                No booking fees
-              </span>
+            <div className="hero-departure-board" aria-label="Next departures">
+              <div className="departure-board-head">
+                <span><i /> NEXT FROM KAMPALA</span>
+                <small>EAT · LIVE BOARD</small>
+              </div>
+              <div className="departure-board-row">
+                <span><b>06:30</b><small>KLA</small></span>
+                <div><i /><span className="route-dashes" /><Navigation size={13} /></div>
+                <span><b>13:30</b><small>ARU</small></span>
+                <strong>4 seats</strong>
+              </div>
+              <div className="departure-board-foot">
+                <span><CheckCircle2 size={13} /> Mobile money</span>
+                <span><CheckCircle2 size={13} /> Instant ticket</span>
+                <span><CheckCircle2 size={13} /> No booking fee</span>
+              </div>
             </div>
           </div>
 
